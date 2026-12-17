@@ -122,14 +122,14 @@ def read_document(url):
     binary = None
     if body.startswith(b"%PDF") or mime == "application/pdf":
         binary = body
+        import subprocess, json, sys
         try:
-            from pypdf import PdfReader
-        except ImportError:
-            raise RuntimeError("PDF 추출에 pypdf가 필요합니다")
-        reader = PdfReader(io.BytesIO(body))
-        for i, page in enumerate(reader.pages):
-            pages.append({"page":i+1,"text":clean(page.extract_text() or "")})
-        text = "\n".join(p["text"] for p in pages)
+            result=subprocess.run([sys.executable,str(Path(__file__).with_name('pdf_extract.py'))],
+              input=body,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=60,check=True)
+        except (subprocess.TimeoutExpired,subprocess.CalledProcessError):
+            raise ValueError("PDF 분석 시간 또는 크기 제한 · 수동 확인 필요")
+        pages=json.loads(result.stdout)
+        text="\n".join(p["text"] for p in pages)
         title = Path(urllib.parse.urlsplit(final).path).name
     elif urllib.parse.urlsplit(final).path.lower().endswith(".docx"):
         binary=body
