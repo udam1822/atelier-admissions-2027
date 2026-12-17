@@ -97,7 +97,7 @@ calendar=function(){
   ['월','화','수','목','금','토','일'].map(x=>'<div class="cal-week">'+x+'</div>').join('');
   for(let i=0;i<42;i++){let d=new Date(start);d.setDate(start.getDate()+i);let key=iso(d);
    body+='<div class="cal-cell '+(d.getMonth()!==m?'outside ':'')+(key===today?'today':'')+'"><b>'+d.getDate()+'</b>'+
-   rows.filter(f=>f.start<=key&&f.end>=key).map(f=>'<button class="cal-event '+(f.status!=='confirmed'?'draft ':'')+(f.end!==f.start?'period '+(key===f.start?'start':''):'')+'" style="--event-color:'+(mapColors[f.kind]||'#617768')+'" data-event="'+h(f.id)+'" title="'+h(name(school(f.schoolId))+' · '+f.kind+' · '+f.start+' '+(f.time||'')+' · '+(f.ko||'')+' · '+(status[f.status]||f.status))+'">'+h(name(school(f.schoolId)))+'<br>'+h(f.kind)+(f.session!==2027?' · 과거/미확인':'')+'</button>').join('')+'</div>';
+   rows.filter(f=>f.start<=key&&f.end>=key).map(f=>'<button class="cal-event '+(f.status!=='confirmed'?'draft ':'')+(f.end!==f.start?'period '+(key===f.start?'start':''):'')+'" style="--event-color:'+(mapColors[f.kind]||'#617768')+'" data-event="'+h(f.id)+'" data-tip="'+h([name(school(f.schoolId))+' · '+f.kind,f.start+(f.end!==f.start?' ~ '+f.end:'')+' '+(f.time||'시간 미확인'),f.ko||'',status[f.status]||f.status,src(f.evidence?.[0]?.sourceId)?.url||'출처 미확인'].join('\n'))+'">'+h(name(school(f.schoolId)))+'<br>'+h(f.kind)+(f.session!==2027?' · 과거/미확인':'')+'</button>').join('')+'</div>';
   }body+='</div>';
  }
  return page('KEY DATES','전형 일정표','실선은 확인 완료, 점선은 검토가 필요한 일정입니다. 일정을 누르면 상세 내용을 확인할 수 있습니다.',controls+body);
@@ -175,7 +175,7 @@ function sourceCompare(s){
 admin=function(){
  return page('ADMINISTRATION','관리자 안내','관리 작업은 GitHub에서 로그인하고 저장소 쓰기 권한으로 실행합니다.',
  '<section class="ext-panel"><h3>수집 실행</h3><p>전체 또는 특정 학교를 선택하고 Run workflow를 누르세요. 자동 수집은 매일 실행됩니다.</p><div class="ext-links">'+workflowLink()+extLink(repoUrl()+'/actions','전체 실행 기록')+'</div></section>'+
- '<section class="ext-panel"><h3>정보 등록 및 검토</h3><p>공개 공식 출처와 원문을 입력하고 GitHub 양식을 제출하세요. 승인 전에는 기존 확정 정보를 변경하지 않습니다.</p><div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+issueLink('PDF 또는 원문 등록','PDF 또는 원문 등록')+issueLink('미공개 확인 등록','미공개 확인')+'<a class="ext-link" href="#manual">수동 확인 센터</a></div></section>'+
+ '<section class="ext-panel"><h3>정보 등록 및 검토</h3><p>공개 공식 출처와 원문을 입력하고 GitHub 양식을 제출하세요. 승인 전에는 기존 확정 정보를 변경하지 않습니다.</p><div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+issueLink('PDF 또는 원문 등록','PDF 또는 원문 등록')+issueLink('미공개 확인 등록','미공개 확인')+issueLink('공식 출처 추가','공식 출처 추가')+'<a class="ext-link" href="#manual">수동 확인 센터</a></div></section>'+
  '<section class="ext-panel"><h3>자동 실행과 설정</h3><p>수집 실행 화면의 Run workflow에서 schedule-settings를 선택해 1일, 2일, 7일 간격을 설정하세요. school-settings로 학교별 자동 수집을 켜거나 끌 수 있습니다.</p><div class="ext-links">'+workflowLink()+'<a class="ext-link" href="#help">사용 방법</a></div></section>'+
  '<section class="ext-panel"><h3>접근 실패 출처</h3><p>'+data.sources.filter(s=>data.checks[s.id]&&data.checks[s.id].state!=='ok').length+'건의 상태를 수동 확인 센터에서 확인하세요.</p><a class="ext-link" href="#manual">수동 확인 센터</a></section>');
 };

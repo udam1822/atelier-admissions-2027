@@ -69,6 +69,9 @@ if action in ('직접 확인 완료','변경 없음','접근 불가 확인'):
  if action=='접근 불가 확인':
   state['checks'][src['id']]={'at':now(),'state':'inaccessible','reason':note or '관리자가 접근 불가로 확인'}
  state.setdefault('manualEvents',[]).append({'at':now(),'reference':ref,'schoolId':sid,'action':action,'sourceId':src['id'],'note':note})
+elif action=='공식 출처 추가':
+ if not sid:raise ValueError('학교를 선택하세요')
+ src.update(enabled=True,kind='pdf' if u.path.lower().endswith('.pdf') else 'admissions',authority=schools[sid]['officialName'],title='공식 입학 출처')
 elif action in ('신규 정보 등록','PDF 또는 원문 등록'):
  if not fr:raise ValueError('프랑스어 원문이 필요합니다')
  cid=digest('issue:'+key)[:24]

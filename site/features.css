@@ -34,3 +34,13 @@
 .help-section{scroll-margin-top:18px}
 .help-section li{line-height:1.7;font-size:14px;margin:5px 0}
 @media(max-width:700px){#school-map{height:330px}.cal-cell{min-height:58px;padding:2px}.cal-event{font-size:9px;padding:2px}.cal-week{padding:3px}.diff-grid{grid-template-columns:1fr}.ext-panel{padding:11px}.update-full{padding:12px}.sidebar nav{flex-wrap:wrap}.sidebar .nav-link{font-size:11px}.sidebar .nav-link span{font-size:14px}}
+
+@media(hover:hover){
+ .cal-event[data-tip]{position:relative}
+ .cal-event[data-tip]:hover,.cal-event[data-tip]:focus-visible{z-index:20}
+ .cal-event[data-tip]:hover::after,.cal-event[data-tip]:focus-visible::after{
+  content:attr(data-tip);position:absolute;top:100%;left:0;width:260px;max-width:70vw;
+  padding:10px;background:#26372e;color:white;border-radius:4px;white-space:pre-line;
+  overflow-wrap:anywhere;font-size:12px;line-height:1.5;pointer-events:none;box-shadow:0 3px 12px #0003
+ }
+}
