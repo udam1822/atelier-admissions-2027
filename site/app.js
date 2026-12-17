@@ -71,6 +71,7 @@ return page('ADMINISTRATION','관리자 안내','관리 작업은 GitHub에서 �
 '<section class="panel side-panel"><h3>수집 및 수동 확인</h3><p>Actions에서 Collect and publish를 실행하면 전체 수집을 요청할 수 있습니다. 수동 자료는 저장소의 manual.json과 manual-files에 검토 후 등록하세요.</p>'+
 (base?link(base+'/actions','GitHub Actions 열기')+' · '+link(base+'/edit/main/manual.json','수동 자료 편집'):'<p>배포 후 GitHub 저장소 링크가 표시됩니다.</p>')+
 '<p>공개 저장소에 개인정보, 비밀번호, 비공개 지원자 자료를 올리지 마세요. GitHub의 저장소 권한으로 변경 권한을 관리합니다.</p></section>'+
+(data.lastRun?.apiError?'<div class="source-note">공식 API 오류 · '+h(data.lastRun.apiError)+'</div>':'')+
 '<section class="panel"><div class="panel-head"><b>수동 확인 필요 출처 · '+blocked.length+'건</b></div>'+blocked.map(s=>'<div class="evidence"><b>'+h(name(school(s.schoolId)))+'</b><div>'+link(s.url,s.url)+'</div><p>'+h(data.checks[s.id].reason)+'</p><div class="verify">'+h(stamp(data.checks[s.id].at))+'</div></div>').join('')+'</section>')}
 function render(){let r=route(),parts=r.split('/'),view=parts[0];document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===(view==='school'?'schools':view)));
 document.querySelector('#crumb').textContent=view.toUpperCase();
