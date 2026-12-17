@@ -83,7 +83,7 @@ def main():
         state['history'].append({'at':stamp,'sourceId':src['id'],'change':change,'candidateId':cid})
     def add_source(sid,url,title,kind):
         if url in byurl:return byurl[url]
-        src={'id':digest(url)[:24],'schoolId':sid,'url':url,'title':title[:180],'authority':'학교 공식 사이트','kind':kind,'enabled':True}
+        src={'id':digest(url)[:24],'schoolId':sid,'url':url,'title':redact(title[:180]),'authority':'학교 공식 사이트','kind':kind,'enabled':True}
         sources.append(src);byurl[url]=src;byid[src['id']]=src;return src
     if not args.no_api:
         try:
