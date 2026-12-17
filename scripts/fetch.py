@@ -78,6 +78,7 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def request_bytes(url, host, max_bytes=8_000_000):
+    url=urllib.parse.quote(url,safe=":/?&=%+@,;!$'()*~-._")
     validate_url(url, host)
     h = urllib.parse.urlsplit(url).hostname
     delay = max(0, 2 - (time.monotonic() - _last.get(h,0)))
