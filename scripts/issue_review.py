@@ -62,6 +62,10 @@ if ref and not c and not f and not (action=='접근 불가 확인' and any(x['id
 if (c or f) and (c or f).get('schoolId')!=sid:raise ValueError('학교와 정보 ID가 다릅니다')
 if action in ('직접 확인 완료','변경 없음','접근 불가 확인'):
  if not ref:raise ValueError('개별 정보 ID가 필요합니다')
+ if c or f:
+  item=c or f
+  item['manualCheck']={'at':now(),'action':action,'sourceId':src['id'],'note':note}
+  if c and action in ('직접 확인 완료','변경 없음') and c.get('status')!='reviewed':c['status']='checked'
  if action=='접근 불가 확인':
   state['checks'][src['id']]={'at':now(),'state':'inaccessible','reason':note or '관리자가 접근 불가로 확인'}
  state.setdefault('manualEvents',[]).append({'at':now(),'reference':ref,'schoolId':sid,'action':action,'sourceId':src['id'],'note':note})
@@ -77,11 +81,15 @@ elif action in ('신규 정보 등록','PDF 또는 원문 등록'):
  state['candidates'].append(candidate)
  print('candidate='+cid)
 elif action in ('기존 정보 수정','번역 수정','검토 완료 및 승인','미공개 확인'):
- if not ref:raise ValueError('개별 정보 ID가 필요합니다')
+ if not ref and action!='미공개 확인':raise ValueError('개별 정보 ID가 필요합니다')
  if not year.isdigit():raise ValueError('학년도를 선택하세요')
- original=fr or (c or f).get('quote') or (f or {}).get('fr')
- translation=ko or (c or f).get('ko')
- if not original or not translation:raise ValueError('원문과 검토된 번역이 필요합니다')
+ original=fr or (c or f or {}).get('quote') or (f or {}).get('fr') or ''
+ translation=ko or (c or f or {}).get('ko') or ''
+ if action=='미공개 확인':
+  if not note and not fr:raise ValueError('미공개 판단 근거를 원문 또는 메모에 입력하세요')
+  original=fr
+  translation=ko or '공식 출처에서 해당 학년도 정보 미공개 확인'
+ elif not original or not translation:raise ValueError('원문과 검토된 번역이 필요합니다')
  if action=='번역 수정' and not f:raise ValueError('번역 수정은 기존 정보 ID가 필요합니다')
  if action in ('기존 정보 수정','번역 수정') and not f:raise ValueError('기존 정보 ID가 필요합니다')
  fid=f['id'] if f else digest('approved:'+key)[:24]

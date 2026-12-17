@@ -7,6 +7,18 @@ function extLink(url,label){return safe(url)!=='#'?'<a class="ext-link" href="'+
 function issueUrl(action='',sid='',reference=''){
  let base=repoUrl();if(!base)return '#admin';
  let s=school(sid),f=data.facts.find(x=>x.id===reference),c=data.candidates.find(x=>x.id===reference),sourceId=c?.sourceId||f?.evidence?.[0]?.sourceId||reference,params=new URLSearchParams({template:'review.yml',title:'[입시 검토] '+(s?.koreanName||''),action,school:s? s.id+' | '+(s.koreanName||s.officialName):sid==='national'?'national | Parcoursup':'',reference,source:src(sourceId)?.url||''});
+ let item=c||f;
+ if(item){
+  if(item.session)params.set('year',String(item.session));
+  if(item.category)params.set('category',item.category);
+  if(item.date)params.set('date',item.date);
+  if(item.endDate)params.set('end',item.endDate);
+  if(item.time)params.set('time',item.time);
+  if(['검토 완료 및 승인','기존 정보 수정','번역 수정'].includes(action)){
+   params.set('french',(item.quote||item.fr||'').slice(0,1200));
+   if(item.ko)params.set('korean',item.ko.slice(0,1200));
+  }
+ }
  return base+'/issues/new?'+params.toString();
 }
 function issueLink(label,action='',sid='',ref=''){return extLink(issueUrl(action,sid,ref),label)}
@@ -53,7 +65,7 @@ function drawMarkers(){
   let marker=L.marker([l.lat,l.lon],{icon,keyboard:true,title:g.map(x=>name(x.s)).join(', ')}).addTo(mapLayer);
   const content=g.map(x=>'<div><a href="#school/'+h(x.s.id)+'">'+h(name(x.s))+'</a><br>'+h(x.s.officialName)+' · '+h(x.s.acronym)+'<br>'+h(x.l.precision==='city_only'?'도시 위치 · 캠퍼스 미확인':x.l.precision==='historical_address'?'과거 주소 · 재확인 필요':x.l.city||'')+(x.l.address?'<br>'+h(x.l.address):'')+' · '+link(x.l.source,'좌표 출처')+'</div>').join('<hr>');
   marker.bindPopup(content);
-  if(g.length===1&&map.getZoom()>=8){let w=Math.min(150,name(s).length*9+12);if(!labels.some(q=>Math.abs(q.x-p.x)<w+15&&Math.abs(q.y-p.y)<19)){marker.bindTooltip(h(name(s)),{permanent:true,direction:'right',offset:[8,0],className:'map-label'});labels.push(p)}}
+  if(g.length===1&&map.getZoom()>=5){let w=Math.min(150,name(s).length*9+12);if(!labels.some(q=>Math.abs(q.x-p.x)<w+15&&Math.abs(q.y-p.y)<19)){marker.bindTooltip(h(name(s)),{permanent:true,direction:'right',offset:[8,0],className:'map-label'});labels.push(p)}}
   else marker.bindTooltip(h(g.length>1?g.length+'개 위치':name(s)));
  }
 }
@@ -95,7 +107,7 @@ function manualView(){
  return page('REVIEW CENTER','수동 확인 센터','GitHub에서 로그인한 저장소 관리자만 제출 내용을 반영할 수 있습니다.',
  '<section class="ext-panel"><h3>확인 및 등록</h3><div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+workflowLink()+'</div></section>'+
  '<section class="panel"><div class="panel-head"><b>접근 실패 출처 · '+failed.length+'건</b></div>'+failed.slice(0,100).map(s=>'<div class="update-full"><b>'+h(name(school(s.schoolId)))+'</b><p>'+link(s.url,s.url)+'</p><p>'+h(data.checks[s.id]?.reason||'접근 실패')+' · '+h(stamp(data.checks[s.id]?.at))+'</p>'+issueLink('확인 결과 등록','접근 불가 확인',s.schoolId||'national',s.id)+'</div>').join('')+'</section>'+
- '<section class="panel"><div class="panel-head"><b>검토 후보</b></div>'+rows.slice(-50).reverse().map(c=>'<div class="update-full"><div class="fact-heading"><b>'+h(name(school(c.schoolId)))+' · '+h(c.category)+'</b>'+badge('review')+'</div><p>'+h(c.ko||'번역 대기')+'</p><details><summary>프랑스어 원문</summary><p>'+h(c.quote)+'</p></details><div class="ext-links">'+issueLink('검토 및 승인','검토 완료 및 승인',c.schoolId||'',c.id)+issueLink('직접 확인','직접 확인 완료',c.schoolId||'',c.id)+issueLink('변경 없음','변경 없음',c.schoolId||'',c.id)+issueLink('접근 불가','접근 불가 확인',c.schoolId||'',c.id)+(src(c.sourceId)?extLink(src(c.sourceId).url,'공식 출처'):'')+'</div></div>').join('')+'</section>');
+ '<section class="panel"><div class="panel-head"><b>검토 후보</b></div>'+rows.slice(-50).reverse().map(c=>'<div class="update-full"><div class="fact-heading"><b>'+h(name(school(c.schoolId)))+' · '+h(c.category)+'</b>'+badge(c.status||'review')+'</div><p>'+h(c.ko||'번역 대기')+'</p><details><summary>프랑스어 원문</summary><p>'+h(c.quote)+'</p></details><div class="ext-links">'+issueLink('검토 및 승인','검토 완료 및 승인',c.schoolId||'',c.id)+issueLink('직접 확인','직접 확인 완료',c.schoolId||'',c.id)+issueLink('변경 없음','변경 없음',c.schoolId||'',c.id)+issueLink('접근 불가','접근 불가 확인',c.schoolId||'',c.id)+(src(c.sourceId)?extLink(src(c.sourceId).url,'공식 출처'):'')+'</div></div>').join('')+'</section>');
 }
 const oldRender=render;
 render=function(){
@@ -132,8 +144,8 @@ fact=function(f){
  let html=originalFact(f),sid=f.schoolId||'national',source=(f.evidence||[])[0]?.sourceId;
  let controls='<div class="ext-controls"><span class="verify">정보 ID '+h(f.id)+'</span></div><div class="ext-links">'+
  issueLink('번역 수정','번역 수정',sid,f.id)+issueLink('정보 수정','기존 정보 수정',sid,f.id)+
- issueLink('직접 확인','직접 확인 완료',sid,f.id)+issueLink('변경 없음','변경 없음',sid,f.id)+'</div>';
- return html.replace('</article>',controls+'</article>');
+ issueLink('직접 확인','직접 확인 완료',sid,f.id)+issueLink('변경 없음','변경 없음',sid,f.id)+issueLink('미공개 확인','미공개 확인',sid,f.id)+issueLink('접근 불가','접근 불가 확인',sid,f.id)+'</div>';
+ return html.replace('</article>',(f.manualCheck?'<p class="verify">직접 확인 '+h(stamp(f.manualCheck.at))+' · '+h(f.manualCheck.action)+'</p>':'')+controls+'</article>');
 };
 function helpView(){
  const shot=(file,alt)=>'<img class="help-img" loading="lazy" src="./help/'+file+'.png" alt="'+h(alt)+'">';
@@ -141,15 +153,15 @@ function helpView(){
  const steps=items=>'<ol class="help-copy">'+items.map(x=>'<li>'+x+'</li>').join('')+'</ol>';
  return page('HELP GUIDE','사용 방법','공개 조회는 로그인 없이 가능합니다. 수정은 GitHub 저장소 관리자만 할 수 있습니다.',
  section('1. 접속 및 공유',steps(['이 사이트의 주소를 복사해 공유하세요. 방문자는 가입할 필요가 없습니다.','대시보드에서 등록 학교와 마지막 수집 상태를 확인하세요.'])+shot('dashboard','대시보드 화면'))+
- section('2. 학교 찾기와 비교',steps(['학교 데이터베이스에서 한국어명, 프랑스어명, 약칭 또는 도시를 검색하세요.','학교 카드를 누르면 공식 링크와 개별 출처가 보입니다. 지도 마커도 학교 상세로 연결됩니다.','학교 비교에서 학교를 선택하고 비교 추가를 누르세요.'])+shot('schools','학교 검색과 지도'))+
+ section('2. 학교 찾기와 비교',steps(['학교 데이터베이스에서 한국어명, 프랑스어명, 약칭 또는 도시를 검색하세요.','학교 카드를 누르면 공식 링크와 개별 출처가 보입니다. 지도 마커도 학교 상세로 연결됩니다.','학교 비교에서 학교를 선택하고 비교 추가를 누르세요.'])+shot('schools','학교 검색과 지도')+shot('detail','학교 상세와 공식 링크')+shot('compare','학교 비교'))+
  section('3. 일정 확인',steps(['일정표에서 목록형 또는 캘린더형을 선택하세요. 이전·다음으로 월을 이동합니다.','학교, 유형, 상태를 선택해 필터링하세요. 일정에 마우스를 올리거나 눌러 세부정보를 확인합니다. 모바일에서는 탭하세요.','점선은 검토 필요 일정입니다. 학년도와 출처를 함께 확인하세요.'])+shot('calendar','월간 일정표'))+
- section('4. 변경 기록과 수동 확인',steps(['변경 기록에서 이전·이후 정보와 원문을 비교하세요.','수동 확인 센터에서 공식 출처를 열고 해당 항목의 검토 버튼을 누르세요.','GitHub 양식에서 학교, 출처, 학년도와 작업을 확인하고 제출하세요. 직접 확인과 변경 없음은 선택한 항목에만 기록됩니다.'])+shot('manual','수동 확인 센터'))+
+ section('4. 변경 기록과 수동 확인',steps(['변경 기록에서 이전·이후 정보와 원문을 비교하세요.','수동 확인 센터에서 공식 출처를 열고 해당 항목의 검토 버튼을 누르세요.','GitHub 양식에서 학교, 출처, 학년도와 작업을 확인하고 제출하세요. 직접 확인과 변경 없음은 선택한 항목에만 기록됩니다.'])+shot('updates','변경 기록 비교')+shot('manual','수동 확인 센터'))+
  section('5. 관리자 로그인과 등록',steps(['GitHub 저장소 관리자 링크를 열고 본인 GitHub 계정으로 로그인하세요. 사이트 전용 비밀번호는 없습니다.','신규 정보 등록 또는 학교 상세의 정보 수정·번역 수정 버튼을 누르세요. GitHub 양식에 공식 URL, 원문, 학년도를 입력하세요.','검토 완료 및 승인으로 제출해야 확정 정보가 됩니다. 기존 확정 정보는 자동 수집이 덮어쓰지 않습니다.','양식 제출 후 저장소 쓰기 권한을 확인하고 Actions가 갱신합니다. 실패하면 Actions의 실행 기록을 확인하세요.'])+shot('admin','관리자 안내 화면')+'<div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+workflowLink()+'</div>')+
  section('6. 수동 수집과 자동 실행',steps(['관리자 안내에서 수집 실행 화면을 열고 Run workflow를 누르세요. all과 학교를 선택한 뒤 실행하세요.','매일 한국 시간 오전 9시 17분에 GitHub Actions가 실행을 예약합니다. GitHub 사정으로 지연될 수 있습니다.','컴퓨터를 꺼도 GitHub에서 실행됩니다. 수집 제한이나 403은 접근 불가로 표시됩니다.'])+
  '<div class="ext-links">'+workflowLink()+'</div>')+
  section('7. PDF와 프랑스어 원문',steps(['학교 상세에서 공식 PDF를 새 탭으로 여세요. PDF 주소와 공개 원문, 페이지 번호를 메모에 넣으세요.','신규 정보 등록 양식에 공식 URL과 원문을 입력하세요. PDF나 이미지 파일은 GitHub의 manual-files 폴더에 업로드하고 등록 양식에 파일 이름과 공식 URL을 입력하세요.','한국어 번역을 비우면 신규 자료는 무료 모델의 번역 초안으로 처리됩니다. 번역과 날짜는 직접 검토하세요.']))+
  section('8. 크롬 확장 설치',steps(['저장소의 Code → Download ZIP으로 파일을 내려받고 압축을 푸세요.','Chrome 주소창에 chrome://extensions를 입력하고 개발자 모드를 켜세요.','압축해제된 확장 프로그램 로드에서 chrome-extension 폴더를 선택하세요.','공식 공개 페이지에서 확장을 열고 본문 또는 선택 텍스트를 가져오세요. 학년도와 항목을 확인하고 기존 정보 비교를 누르세요.','공개 자료 확인을 체크하고 GitHub 검토 화면을 여세요. 로그인 후 제출하면 Actions에서 처리합니다.'])+
- (repoUrl()?extLink(repoUrl(),'저장소 열기'):''))+
+ shot('extension','크롬 확장 수집 화면')+(repoUrl()?extLink(repoUrl(),'저장소 열기'):''))+
  section('9. 배포와 현재 제한',steps(['공유 주소는 GitHub Pages 주소입니다. 저장소 Actions에서 실행 성공과 실패를 확인할 수 있습니다.','사이트에는 상시 서버나 직접 로그인 기능이 없습니다. GitHub가 관리자 권한을 확인합니다.','학교별 위치 중 공식 좌표 또는 주소를 확인하지 못한 곳은 도시 수준으로 표시됩니다. 지도 주소와 과거 자료는 다시 확인하세요.','수집이 차단된 페이지, 스캔 PDF와 일부 동적 페이지는 수동 확인이 필요합니다. 무료 번역은 검토가 필요합니다.'])));
 }
 
@@ -163,7 +175,7 @@ function sourceCompare(s){
 admin=function(){
  return page('ADMINISTRATION','관리자 안내','관리 작업은 GitHub에서 로그인하고 저장소 쓰기 권한으로 실행합니다.',
  '<section class="ext-panel"><h3>수집 실행</h3><p>전체 또는 특정 학교를 선택하고 Run workflow를 누르세요. 자동 수집은 매일 실행됩니다.</p><div class="ext-links">'+workflowLink()+extLink(repoUrl()+'/actions','전체 실행 기록')+'</div></section>'+
- '<section class="ext-panel"><h3>정보 등록 및 검토</h3><p>공개 공식 출처와 원문을 입력하고 GitHub 양식을 제출하세요. 승인 전에는 기존 확정 정보를 변경하지 않습니다.</p><div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+issueLink('PDF 또는 원문 등록','PDF 또는 원문 등록')+'<a class="ext-link" href="#manual">수동 확인 센터</a></div></section>'+
+ '<section class="ext-panel"><h3>정보 등록 및 검토</h3><p>공개 공식 출처와 원문을 입력하고 GitHub 양식을 제출하세요. 승인 전에는 기존 확정 정보를 변경하지 않습니다.</p><div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+issueLink('PDF 또는 원문 등록','PDF 또는 원문 등록')+issueLink('미공개 확인 등록','미공개 확인')+'<a class="ext-link" href="#manual">수동 확인 센터</a></div></section>'+
  '<section class="ext-panel"><h3>자동 실행과 설정</h3><p>수집 실행 화면의 Run workflow에서 schedule-settings를 선택해 1일, 2일, 7일 간격을 설정하세요. school-settings로 학교별 자동 수집을 켜거나 끌 수 있습니다.</p><div class="ext-links">'+workflowLink()+'<a class="ext-link" href="#help">사용 방법</a></div></section>'+
  '<section class="ext-panel"><h3>접근 실패 출처</h3><p>'+data.sources.filter(s=>data.checks[s.id]&&data.checks[s.id].state!=='ok').length+'건의 상태를 수동 확인 센터에서 확인하세요.</p><a class="ext-link" href="#manual">수동 확인 센터</a></section>');
 };

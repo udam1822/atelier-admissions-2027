@@ -8,7 +8,7 @@ const norm=s=>String(s||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase()
 const safe=u=>{try{let x=new URL(u);return x.protocol==='https:'&&!x.username&&!x.password?x.href:'#'}catch{return '#'}};
 const link=(u,t)=>'<a class="fact-source" target="_blank" rel="noopener noreferrer" href="'+h(safe(u))+'">'+h(t||u)+' ↗</a>';
 const stamp=t=>t?new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'}):'기록 없음';
-const status={confirmed:'확인 완료',review:'검토 필요',reviewed:'검토 승인',unpublished:'미공개',not_found:'확인 불가',historical:'과거 자료',inaccessible:'접근 불가',conflict:'출처 충돌',pending:'조사 대기'};
+const status={confirmed:'확인 완료',review:'검토 필요',reviewed:'검토 승인',checked:'직접 확인',unpublished:'미공개',not_found:'확인 불가',historical:'과거 자료',inaccessible:'접근 불가',conflict:'출처 충돌',pending:'조사 대기'};
 const badge=s=>'<span class="tag '+(s==='confirmed'?'confirmed':'unpublished')+'">'+h(status[s]||s||'검토 필요')+'</span>';
 const school=id=>data.schools.find(s=>s.id===id);
 const name=s=>!s?'Parcoursup':mode==='fr'?(s.officialName||s.koreanName):mode==='ko'?(s.koreanName||s.officialName):(s.koreanName||s.officialName);

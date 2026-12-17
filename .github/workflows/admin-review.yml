@@ -1,7 +1,7 @@
 name: Apply administrator form
 on:
   issues:
-    types: [opened]
+    types: [opened, reopened]
 concurrency:
   group: admissions-publication
   cancel-in-progress: false
@@ -25,6 +25,8 @@ jobs:
           case "$role" in admin|maintain|write) echo "allowed=true" >> "$GITHUB_OUTPUT";; *) echo "allowed=false" >> "$GITHUB_OUTPUT";; esac
       - uses: actions/checkout@v4
         if: steps.permission.outputs.allowed == 'true'
+        with:
+          ref: main
       - name: Install document readers
         if: steps.permission.outputs.allowed == 'true'
         run: |
@@ -46,8 +48,16 @@ jobs:
           git add site/data/state.json
           if ! git diff --cached --quiet; then
             git commit -m "Apply administrator form #$ISSUE_NUMBER"
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
           gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" -f mode=translate
           gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "확인 결과를 저장했습니다. 번역 및 사이트 갱신은 Actions에서 진행됩니다."
           gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY"
+      - name: Report processing failure
+        if: failure() && steps.permission.outputs.allowed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "반영에 실패했습니다. Actions 실행 기록을 확인한 뒤 이슈를 닫고 다시 열어 재시도하세요."

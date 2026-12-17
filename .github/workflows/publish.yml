@@ -99,6 +99,8 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -172,7 +174,8 @@ jobs:
           git add site/data/state.json monitor.json settings.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update public admissions data'
-            git push
+            git pull --rebase origin main
+            git push origin HEAD:main
           fi
       - name: Prepare Pages
         env:
