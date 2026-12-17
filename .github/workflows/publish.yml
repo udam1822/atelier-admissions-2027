@@ -1,0 +1,102 @@
+name: Collect and publish
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '수집 범위'
+        type: choice
+        options: [all, publish-only]
+        default: all
+  push:
+    branches: [main]
+concurrency:
+  group: admissions-publication
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  collect:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install public-source tools
+        run: python -m pip install -r requirements.txt
+      - name: Apply public settings
+        run: python scripts/configure.py
+      - name: Import approved public submissions
+        run: |
+          if find manual-files -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra
+          fi
+          python scripts/manual.py
+      - name: Install optional public-page renderer
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        continue-on-error: true
+        run: |
+          python -m pip install 'playwright>=1.45,<2'
+          python -m playwright install --with-deps chromium
+      - name: Collect public sources
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        env:
+          ENABLE_PLAYWRIGHT: '1'
+        run: |
+          minutes=$(python -c 'import json; print(max(5,min(90,int(json.load(open("settings.json"))["crawlMinutes"]))))')
+          python scripts/monitor.py --minutes "$minutes"
+      - name: Install free local translation
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        continue-on-error: true
+        run: |
+          python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-translation.txt
+          ATELIER_LOCAL_MODEL="$RUNNER_TEMP/m2m100" python scripts/download_local_model.py
+      - name: Translate up to 25 public drafts
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        continue-on-error: true
+        env:
+          ATELIER_LOCAL_MODEL: ${{ runner.temp }}/m2m100
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+        run: |
+          limit=$(python -c 'import json; print(max(0,min(100,int(json.load(open("settings.json"))["translationLimit"]))))')
+          python scripts/translate.py --limit "$limit"
+      - name: Apply administrator reviews
+        run: python scripts/review.py
+      - name: Save public state
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data/state.json monitor.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update public admissions data'
+            git push
+          fi
+      - name: Prepare Pages
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: python scripts/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

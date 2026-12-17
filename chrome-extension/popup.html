@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>공개 자료 내보내기</title>
+<style>body{width:340px;font:13px system-ui;padding:12px}button,select,textarea,input{margin:5px 0;width:100%;box-sizing:border-box}textarea{height:160px}label{display:block}label input{width:auto}</style>
+<h3>공개 입시자료</h3><button id="full">공개 본문 미리보기</button><button id="selection">선택한 텍스트 미리보기</button>
+<label>학교<select id="school"></select></label><label>공식 출처 URL<input id="url" readonly></label>
+<label>제목<input id="title"></label><label>공개 본문<textarea id="text"></textarea></label><div id="links"></div>
+<label><input type="checkbox" id="consent"> 개인정보와 비공개 정보가 없음을 확인했습니다.</label>
+<button id="save" disabled>수동 등록용 JSON 다운로드</button><p id="message"></p><script src="popup.js"></script></html>

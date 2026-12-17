@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+models/
+*.sqlite*
+*.db
+.env*
+*.pem
+*.key
+*password*
+*.tmp
+.DS_Store

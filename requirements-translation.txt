@@ -1,0 +1,6 @@
+torch>=2.6,<3
+transformers>=4.45,<5
+sentencepiece>=0.2,<1
+safetensors>=0.4
+huggingface_hub>=0.25,<1
+requests>=2.31
