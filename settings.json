@@ -4,5 +4,7 @@
   "newSchools": [],
   "sources": [],
   "crawlMinutes": 75,
-  "translationLimit": 25
+  "translationLimit": 25,
+  "translationSince": "2026-12-17T17:25:00+00:00",
+  "intervalDays": 1
 }

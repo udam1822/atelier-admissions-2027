@@ -1,1 +1,1 @@
-{"manifest_version":3,"name":"Atelier 공개 자료 내보내기","version":"2.0.0","description":"공개 공식 페이지를 검토 후 GitHub 수동 등록용으로 내보냅니다.","permissions":["activeTab","scripting","downloads"],"action":{"default_popup":"popup.html"}}
+{"manifest_version":3,"name":"Atelier 입시 확인","version":"3.0.0","description":"공식 공개 자료를 검토하여 GitHub 관리자 양식으로 전달합니다.","permissions":["activeTab","scripting"],"host_permissions":["https://udam1822.github.io/*"],"action":{"default_popup":"popup.html"}}

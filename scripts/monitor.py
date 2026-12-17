@@ -67,9 +67,28 @@ def api_records(schools):
                 results.append((matches[0]['id'],year,quote,url,direct))
             if offset+100>=data.get('total_count',0):break
     return results
+MONTHS={m:i+1 for i,m in enumerate(('janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'))}
+def dated_event(text):
+    # Only explicit French dates with a year are eligible for the calendar.
+    pattern=r'\b(\d{1,2})(?:er)?(?:\s+(?:au|à)\s+(\d{1,2})(?:er)?)?\s+('+'|'.join(MONTHS)+r')\s+(202[5-9])\b'
+    m=re.search(pattern,text,re.I)
+    if not m:return {}
+    import datetime
+    try:
+        day,end,month,year=m.groups();month=MONTHS[month.lower()]
+        start=datetime.date(int(year),month,int(day)).isoformat()
+        result={'date':start}
+        if end:
+            finish=datetime.date(int(year),month,int(end)).isoformat()
+            if finish<start:return {}
+            result['endDate']=finish
+        if re.search(r'avant le|avant la',text,re.I):result['dateQualifier']='before'
+        return result
+    except (ValueError,KeyError):return {}
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--minutes',type=int,default=75);p.add_argument('--no-api',action='store_true');p.add_argument('--limit',type=int,default=10000)
+    p=argparse.ArgumentParser();p.add_argument('--minutes',type=int,default=75);p.add_argument('--no-api',action='store_true');p.add_argument('--limit',type=int,default=10000);p.add_argument('--school',default='all');p.add_argument('--include-disabled',action='store_true')
     args=p.parse_args()
+    if args.school!='all' and args.school not in {s['id'] for s in json.loads(STATE.read_text())['schools']}:raise ValueError('Unknown school')
     state=json.loads(STATE.read_text()); base=json.loads(BASE.read_text()) if BASE.exists() else {}
     cfg=json.loads((ROOT/'settings.json').read_text()) if (ROOT/'settings.json').exists() else {}
     sources=state['sources']; byid={s['id']:s for s in sources}; byurl={s['url']:s for s in sources}
@@ -83,6 +102,7 @@ def main():
         c={'id':cid,'schoolId':src.get('schoolId'),'sourceId':src['id'],'quote':quote,'ko':'',
            'category':'교육과정' if method=='official_api' else fetch.classify(quote),'session':session,
            'page':page,'at':stamp,'checkedAt':stamp,'status':'review','change':change,'method':method}
+        if method=='crawler' and change!='removed':c.update(dated_event(quote))
         if direct:c['directPage']=direct
         if before:c['before']=before
         state['candidates'].append(c);known[key]=c;stats[change]+=1
@@ -94,13 +114,15 @@ def main():
     if not args.no_api:
         try:
             for school,year,quote,url,direct in api_records(state['schools']):
+                if args.school!='all' and school!=args.school:continue
                 src=add_source(school,url,'Parcoursup 공식 과정 API','opendata_record')
                 src['enabled']=False
                 src['authority']='Ministère de l’Enseignement supérieur'
                 candidate(src,quote,'new',session=year,method='official_api',direct=direct)
         except Exception as e:stats['apiError']=str(e)[:160]
     # API records are fetched via the documented endpoint above, not HTML crawling.
-    queue=[s for s in sources if s.get('enabled') and s.get('schoolId') not in cfg.get('disabledSchools',[]) and s['id'] not in cfg.get('disabledSourceIds',[]) and s.get('kind') not in ('opendata','opendata_record')]
+    queue=[s for s in sources if s.get('enabled') and (args.include_disabled or s.get('schoolId') not in cfg.get('disabledSchools',[])) and s['id'] not in cfg.get('disabledSourceIds',[]) and s.get('kind') not in ('opendata','opendata_record')]
+    if args.school!='all':queue=[s for s in queue if s.get('schoolId')==args.school]
     queue.sort(key=lambda s:(state['checks'].get(s['id'],{}).get('at',''),s.get('schoolId') or ''))
     # Prioritize national and school homepages, then rotate through older subpages.
     queue.sort(key=lambda s: 0 if s.get('kind') in ('discovery','parcoursup') else 1)
@@ -148,7 +170,9 @@ def main():
                     state['checks'][sid]={'at':stamp,'state':'inaccessible','reason':str(e)[:180]}
                     stats['failed']+=1
     stats['remaining']=max(0,len(queue)-stats['checked'])
-    state['lastRun']=stats
+    stats['scope']=args.school
+    if args.school=='all':state['lastRun']=stats
+    else:state['lastSchoolRun']=stats
     # Atomic files keep the prior published dataset intact if writing fails.
     for path,value in [(BASE,base),(STATE,state)]:
         tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(value,ensure_ascii=False,separators=(',',':')));tmp.replace(path)

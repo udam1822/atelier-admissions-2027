@@ -7,8 +7,73 @@ on:
       mode:
         description: '수집 범위'
         type: choice
-        options: [all, publish-only]
+        options: [all, publish-only, translate, schedule-settings, school-settings]
         default: all
+      school:
+        description: "전체 또는 학교별 수집"
+        type: choice
+        default: all
+        options:
+          - all
+          - reims
+          - nantes
+          - paris
+          - bourges
+          - cergy
+          - dijon
+          - limoges
+          - nancy
+          - nice
+          - ensad-paris
+          - ensci
+          - arles
+          - fresnoy
+          - aix
+          - amiens
+          - eesi
+          - annecy
+          - avignon
+          - besancon
+          - basque
+          - bordeaux
+          - eesab
+          - caen
+          - cambrai
+          - tourcoing
+          - valenciennes
+          - fructidor
+          - clermont
+          - martinique
+          - grenoble
+          - havre
+          - reunion
+          - lyon
+          - marseille
+          - lorraine
+          - montpellier
+          - nimes
+          - orleans
+          - pyrenees
+          - perpignan
+          - saintetienne
+          - hear
+          - toulon
+          - toulouse
+          - talm
+      interval:
+        description: "자동 수집 간격 (schedule-settings 선택 시)"
+        type: choice
+        options: ["1", "2", "7"]
+        default: "1"
+      enabled:
+        description: "학교 자동 수집 (school-settings 선택 시)"
+        type: choice
+        options: ["on", "off"]
+        default: "on"
+      candidate:
+        description: "번역할 정보 ID (선택)"
+        type: string
+        required: false
   push:
     branches: [main]
 concurrency:
@@ -37,6 +102,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Read schedule
+        id: due
+        run: python3 scripts/schedule.py due >> "$GITHUB_OUTPUT"
+      - name: Apply administrator settings
+        if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'schedule-settings' || inputs.mode == 'school-settings')
+        env:
+          MODE: ${{ inputs.mode }}
+          INTERVAL: ${{ inputs.interval }}
+          SCHOOL: ${{ inputs.school }}
+          ENABLED: ${{ inputs.enabled }}
+        run: python3 scripts/schedule.py update
       - name: Install public-source tools
         run: python -m pip install -r requirements.txt
       - name: Test monitoring logic
@@ -51,42 +127,49 @@ jobs:
           fi
           python scripts/manual.py
       - name: Install optional public-page renderer
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        if: (github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
         continue-on-error: true
         run: |
           python -m pip install 'playwright>=1.45,<2'
           python -m playwright install --with-deps chromium
       - name: Collect public sources
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        if: (github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
         env:
           ENABLE_PLAYWRIGHT: '1'
+          TARGET_SCHOOL: ${{ inputs.school || 'all' }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           minutes=$(python -c 'import json; print(max(5,min(90,int(json.load(open("settings.json"))["crawlMinutes"]))))')
-          python scripts/monitor.py --minutes "$minutes"
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            python scripts/monitor.py --minutes "$minutes" --school "$TARGET_SCHOOL" --include-disabled
+          else
+            python scripts/monitor.py --minutes "$minutes" --school "$TARGET_SCHOOL"
+          fi
       - name: Install free local translation
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        if: (github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'translate'))
         continue-on-error: true
         run: |
           python -m pip install 'torch>=2.6,<3' --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements-translation.txt
           ATELIER_LOCAL_MODEL="$RUNNER_TEMP/m2m100" python scripts/download_local_model.py
       - name: Translate up to 25 public drafts
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'all')
+        if: (github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'translate'))
         continue-on-error: true
         env:
           ATELIER_LOCAL_MODEL: ${{ runner.temp }}/m2m100
           HF_HUB_OFFLINE: '1'
           TRANSFORMERS_OFFLINE: '1'
+          TARGET_CANDIDATE: ${{ inputs.candidate }}
         run: |
           limit=$(python -c 'import json; print(max(0,min(100,int(json.load(open("settings.json"))["translationLimit"]))))')
-          python scripts/translate.py --limit "$limit"
+          python scripts/translate.py --limit "$limit" --candidate "$TARGET_CANDIDATE"
       - name: Apply administrator reviews
         run: python scripts/review.py
       - name: Save public state
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data/state.json monitor.json
+          git add site/data/state.json monitor.json settings.json
           if ! git diff --cached --quiet; then
             git commit -m 'Update public admissions data'
             git push

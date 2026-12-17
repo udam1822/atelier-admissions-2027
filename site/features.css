@@ -1,0 +1,36 @@
+/* Additional public views retain the existing Atelier palette. */
+.ext-panel{background:var(--white);border:1px solid var(--line);padding:18px;margin:14px 0;min-width:0}
+.ext-panel h2,.ext-panel h3{font-weight:500;margin:0 0 12px}
+.ext-panel p,.help-copy{font-size:14px;line-height:1.7}
+.ext-links{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.ext-link,.ext-button{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);padding:8px 12px;background:var(--white);color:var(--green);font:inherit;font-size:12px;text-decoration:none;cursor:pointer;border-radius:2px}
+.ext-link:hover,.ext-button:hover{border-color:var(--green)}
+.ext-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+.ext-controls select,.ext-controls input{max-width:100%;padding:8px;border:1px solid var(--line);background:var(--white);color:var(--ink)}
+#school-map{height:420px;min-height:260px;background:#e5edf0;border:1px solid var(--line);z-index:0}
+.leaflet-container{font-family:inherit}
+.map-pin{background:var(--green);border:2px solid white;border-radius:50%;width:13px;height:13px;box-shadow:0 1px 4px #4448}
+.map-pin.approx{background:#ad7947}
+.map-label{background:#fffefaeb;border:1px solid #b8c2b8;padding:2px 5px;border-radius:2px;font-size:10px;white-space:nowrap}
+.map-note{font-size:12px;color:var(--muted);line-height:1.6}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cal-cell,.cal-week{min-width:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px}
+.cal-cell{min-height:95px;background:var(--white)}
+.cal-cell.today{background:#eaf1e7}.cal-cell.outside{background:#f1f0eb;color:var(--muted)}
+.cal-week{text-align:center;font-size:11px;background:#e9ece4}
+.cal-event{display:block;width:100%;text-align:left;border:0;border-left:3px solid var(--event-color);background:color-mix(in srgb,var(--event-color) 13%,white);color:#26352d;margin:4px 0;padding:4px;font-size:10px;line-height:1.35;overflow-wrap:anywhere;cursor:pointer}
+.cal-event.draft{border:1px dashed var(--event-color)}
+.cal-event.period{border-left-width:0;border-top:2px solid var(--event-color)}
+.cal-event.period.start{border-left-width:3px}
+.ext-dialog{max-width:min(560px,92vw);width:100%;padding:22px;border:1px solid var(--line);background:var(--white);color:var(--ink)}
+.ext-dialog::backdrop{background:#19251e66}
+.ext-dialog p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.update-full{width:100%;min-width:0;padding:18px;border-bottom:1px solid var(--line)}
+.update-full .fact-heading{display:flex;justify-content:space-between;gap:12px}
+.update-full p,.update-full a,.update-full details{overflow-wrap:anywhere;white-space:normal;line-height:1.6}
+.diff-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0}
+.diff-grid>div{background:#f1f2ed;border:1px solid var(--line);padding:12px;min-width:0;overflow-wrap:anywhere}
+.help-img{display:block;width:100%;max-width:960px;border:1px solid var(--line);margin:12px 0}
+.help-section{scroll-margin-top:18px}
+.help-section li{line-height:1.7;font-size:14px;margin:5px 0}
+@media(max-width:700px){#school-map{height:330px}.cal-cell{min-height:58px;padding:2px}.cal-event{font-size:9px;padding:2px}.cal-week{padding:3px}.diff-grid{grid-template-columns:1fr}.ext-panel{padding:11px}.update-full{padding:12px}.sidebar nav{flex-wrap:wrap}.sidebar .nav-link{font-size:11px}.sidebar .nav-link span{font-size:14px}}

@@ -1,0 +1,53 @@
+name: Apply administrator form
+on:
+  issues:
+    types: [opened]
+concurrency:
+  group: admissions-publication
+  cancel-in-progress: false
+permissions:
+  contents: write
+  issues: write
+  actions: write
+jobs:
+  review:
+    if: startsWith(github.event.issue.title, '[입시 검토]') && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check repository write permission
+        id: permission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ACTOR: ${{ github.event.issue.user.login }}
+        run: |
+          if [[ ! "$ACTOR" =~ ^[a-zA-Z0-9-]+$ ]]; then exit 1; fi
+          role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" --jq '.permission' || true)
+          case "$role" in admin|maintain|write) echo "allowed=true" >> "$GITHUB_OUTPUT";; *) echo "allowed=false" >> "$GITHUB_OUTPUT";; esac
+      - uses: actions/checkout@v4
+        if: steps.permission.outputs.allowed == 'true'
+      - name: Install document readers
+        if: steps.permission.outputs.allowed == 'true'
+        run: |
+          python3 -m pip install --break-system-packages pypdf
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-fra
+      - name: Apply reviewed form
+        id: apply
+        if: steps.permission.outputs.allowed == 'true'
+        run: python3 scripts/issue_review.py
+      - name: Save and publish
+        if: steps.permission.outputs.allowed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add site/data/state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Apply administrator form #$ISSUE_NUMBER"
+            git push
+          fi
+          gh workflow run publish.yml --repo "$GITHUB_REPOSITORY" -f mode=translate
+          gh issue comment "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY" --body "확인 결과를 저장했습니다. 번역 및 사이트 갱신은 Actions에서 진행됩니다."
+          gh issue close "$ISSUE_NUMBER" --repo "$GITHUB_REPOSITORY"

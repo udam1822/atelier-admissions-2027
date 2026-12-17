@@ -3,6 +3,12 @@ from pathlib import Path
 from unittest.mock import patch
 import monitor
 class MonitoringTest(unittest.TestCase):
+ def test_explicit_dates(self):
+  self.assertEqual(monitor.dated_event('Du 9 au 16 avril 2027'),{'date':'2027-04-09','endDate':'2027-04-16'})
+  self.assertEqual(monitor.dated_event('avant le 1er avril 2027'),{'date':'2027-04-01','dateQualifier':'before'})
+  self.assertEqual(monitor.dated_event('le 31 février 2027'),{})
+  self.assertEqual(monitor.dated_event('le 16 avril'),{})
+
  def test_changes_and_dedup(self):
   with tempfile.TemporaryDirectory() as td:
    root=Path(td);state=root/'state.json';base=root/'base.json'
