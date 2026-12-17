@@ -3,6 +3,7 @@ import json,os,re,datetime,hashlib
 from pathlib import Path
 from urllib.parse import urlsplit,parse_qsl
 from monitor import ROOT,STATE,now,digest
+import fetch
 event=json.loads(Path(os.environ['GITHUB_EVENT_PATH']).read_text())
 issue=event['issue'];body=issue.get('body') or ''
 fields={}
@@ -70,7 +71,7 @@ if action in ('직접 확인 완료','변경 없음','접근 불가 확인'):
   state['checks'][src['id']]={'at':now(),'state':'inaccessible','reason':note or '관리자가 접근 불가로 확인'}
  state.setdefault('manualEvents',[]).append({'at':now(),'reference':ref,'schoolId':sid,'action':action,'sourceId':src['id'],'note':note})
 elif action=='공식 출처 추가':
- if not sid:raise ValueError('학교를 선택하세요')
+ if not sid or not home or not fetch.same_site(host,home) or src.get('schoolId')!=sid:raise ValueError('선택한 학교의 공식 출처 URL이 필요합니다')
  src.update(enabled=True,kind='pdf' if u.path.lower().endswith('.pdf') else 'admissions',authority=schools[sid]['officialName'],title='공식 입학 출처')
 elif action in ('신규 정보 등록','PDF 또는 원문 등록'):
  if not fr:raise ValueError('프랑스어 원문이 필요합니다')
