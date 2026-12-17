@@ -17,7 +17,9 @@ def norm(s):return re.sub(r'[^a-z0-9]','',__import__('unicodedata').normalize('N
 def redact(s):
     return re.sub(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\b(?:\+33|0)[1-9](?:[ .-]?\d{2}){4}\b','[redacted]',s)
 def lines(text):
-    return list(dict.fromkeys(redact(x.strip())[:1500] for x in fetch.relevant(text).splitlines() if 12<=len(x.strip())<=1500))[:300]
+    private=re.compile(r'mot de passe\s*[:=]|identifiant\s*[:=]|adresse personnelle|date de naissance|numéro de sécurité sociale',re.I)
+    return list(dict.fromkeys(redact(x.strip())[:1500] for x in fetch.relevant(text).splitlines()
+      if 12<=len(x.strip())<=1500 and not private.search(x)))[:300]
 def lock_for(url):
     host=urllib.parse.urlsplit(url).hostname
     with MUTEX:return LOCKS.setdefault(host,threading.Lock())
