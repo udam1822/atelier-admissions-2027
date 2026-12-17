@@ -30,7 +30,7 @@ function draft(c){return '<article class="fact-card"><div class="fact-heading"><
 '<p class="fact-core">'+h(c.ko||'한국어 번역 대기')+'</p><div class="verify">'+h(c.session||'학년도 미확인')+' · '+h(c.change)+' · '+h(stamp(c.at))+' · '+h(c.method||'crawler')+'</div>'+
 (c.translationWarning?'<p class="verify">'+h(c.translationWarning)+'</p>':'')+
 '<details><summary>프랑스어 원문</summary><p lang="fr">'+h(c.quote)+'</p></details>'+
-'<details><summary>한국어 번역</summary><p>'+h(c.ko||'번역 대기')+'</p></details>'+sourceBlock(c.sourceId,c.page,c.checkedAt||c.at)+'</article>'}
+'<details><summary>한국어 번역</summary><p>'+h(c.ko||'번역 대기')+'</p></details>'+sourceBlock(c.sourceId,c.page,c.checkedAt||c.at)+(c.directPage?'<p>'+link(c.directPage,'Parcoursup 과정 페이지')+'</p>':'')+(c.before?'<details><summary>이전 원문</summary><p lang="fr">'+h(c.before)+'</p></details>':'')+'</article>'}
 function dashboard(){let r=data.lastRun;
 return '<div class="page"><div class="hero"><div><div class="eyebrow">SESSION 2027 · FRANCE</div><h1>입시 현황 한눈에 보기</h1><p>프랑스 공립 미술학교의 공식 입시정보를 모아 봅니다.</p></div><span class="period-pill">PUBLIC SOURCES</span></div>'+
 '<div class="stat-grid">'+[[data.schools.length,'등록 학교'],[data.facts.filter(f=>f.status==='confirmed').length,'확인 완료'],[data.sources.length,'등록 출처'],[data.candidates.length,'검토 후보']].map(([v,l],i)=>'<div class="stat-card '+(!i?'accent':'')+'"><div class="label">'+h(l)+'</div><div class="value">'+v+'</div></div>').join('')+'</div>'+

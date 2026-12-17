@@ -62,7 +62,9 @@ def api_records(schools):
                 quote=str(quote)
                 code=str(rec['code_formation']).replace("'","''");uai=str(rec['etab_uai']).replace("'","''")
                 url=API+'?'+urllib.parse.urlencode({'where':f"code_formation='{code}' AND etab_uai='{uai}' AND annee={year}",'limit':100})
-                results.append((matches[0]['id'],year,quote,url))
+                direct=rec.get('fiche') or ''
+                direct=direct if isinstance(direct,str) and direct.startswith('https://') and (urllib.parse.urlsplit(direct).hostname or '').endswith('.parcoursup.gouv.fr') else ''
+                results.append((matches[0]['id'],year,quote,url,direct))
             if offset+100>=data.get('total_count',0):break
     return results
 def main():
@@ -74,13 +76,15 @@ def main():
     known={(c.get('sourceId'),digest(c.get('quote',''))):c for c in state['candidates']}
     stamp=now(); start=time.monotonic()
     stats={'at':stamp,'checked':0,'ok':0,'failed':0,'new':0,'changed':0,'removed':0,'apiError':None}
-    def candidate(src,quote,change,page=None,session=None,method='crawler'):
+    def candidate(src,quote,change,page=None,session=None,method='crawler',direct=None,before=None):
         key=(src['id'],digest(quote))
         if key in known and change!='removed':return
         cid=digest(src['id']+'|'+change+'|'+quote+'|'+stamp)[:24]
         c={'id':cid,'schoolId':src.get('schoolId'),'sourceId':src['id'],'quote':quote,'ko':'',
            'category':'교육과정' if method=='official_api' else fetch.classify(quote),'session':session,
            'page':page,'at':stamp,'checkedAt':stamp,'status':'review','change':change,'method':method}
+        if direct:c['directPage']=direct
+        if before:c['before']=before
         state['candidates'].append(c);known[key]=c;stats[change]+=1
         state['history'].append({'at':stamp,'sourceId':src['id'],'change':change,'candidateId':cid})
     def add_source(sid,url,title,kind):
@@ -89,11 +93,11 @@ def main():
         sources.append(src);byurl[url]=src;byid[src['id']]=src;return src
     if not args.no_api:
         try:
-            for school,year,quote,url in api_records(state['schools']):
+            for school,year,quote,url,direct in api_records(state['schools']):
                 src=add_source(school,url,'Parcoursup 공식 과정 API','opendata_record')
                 src['enabled']=False
                 src['authority']='Ministère de l’Enseignement supérieur'
-                candidate(src,quote,'new',session=year,method='official_api')
+                candidate(src,quote,'new',session=year,method='official_api',direct=direct)
         except Exception as e:stats['apiError']=str(e)[:160]
     # API records are fetched via the documented endpoint above, not HTML crawling.
     queue=[s for s in sources if s.get('enabled') and s.get('schoolId') not in cfg.get('disabledSchools',[]) and s['id'] not in cfg.get('disabledSourceIds',[]) and s.get('kind') not in ('opendata','opendata_record')]
@@ -125,7 +129,7 @@ def main():
                             if old:
                                 for key in sorted(before-after)[:12]:
                                     previous=known.get((sid,key))
-                                    if previous:candidate(src,previous['quote'],'removed',previous.get('page'),previous.get('session'))
+                                    if previous:candidate(src,previous['quote'],'removed',previous.get('page'),previous.get('session'),before=previous['quote'])
                         base[sid]={'lines':sorted(after),'documentHash':doc['hash']}
                     elif old:old['documentHash']=doc['hash']
                     state['checks'][sid]={'at':stamp,'state':'ok','changed':bool(old and before!=after)}
