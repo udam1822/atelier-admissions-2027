@@ -21,7 +21,7 @@
 2. Billing 화면에서 결제 조건과 최소 충전액을 확인합니다. 결제를 원할 때만 결제 수단을 등록하고 자동 충전은 꺼 둡니다. 결제 전 금액을 확인하세요.
 3. 이 사이트 전용 프로젝트를 만들고 해당 프로젝트의 API 키를 발급합니다. 사용 한도와 알림을 설정할 수 있다면 함께 설정합니다.
 4. GitHub 저장소의 Settings → Secrets and variables → Actions → New repository secret에서 이름을 OPENAI_API_KEY로 지정하고 키를 저장합니다. 키를 코드나 채팅에 붙여 넣지 마세요.
-5. 실제 분석 승인을 받은 뒤 같은 화면의 Variables에서 AI_ANALYSIS_ENABLED를 true로 설정합니다.
+5. 5건 비교만 하려면 AI_ANALYSIS_ENABLED는 꺼 둡니다. 자동 분석을 별도로 승인한 경우에만 Variables에서 true로 설정합니다.
 6. Actions → Collect and publish → Run workflow에서 ai-benchmark를 선택하면 5개 발췌문 비교를 실행합니다. 결과는 site/data/ai-benchmark-results.json에 저장됩니다. 모델별 분류와 인용 일치 여부는 자동 측정하며 번역의 자연스러움은 사람이 검토해야 합니다.
 7. 기존 자료 분석은 ai-review를 선택합니다. 기본적으로 신규 자료만 대상으로 합니다. ai_backlog를 켜면 기존 자료도 포함하므로 추가 비용 승인을 먼저 받으세요. 한 번에 최대 5건을 예약합니다.
 8. 자동 분석을 중지하려면 AI_ANALYSIS_ENABLED를 false로 바꿉니다. 키가 없거나 한도에 도달해도 기존 수집과 조회는 유지됩니다.

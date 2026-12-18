@@ -170,7 +170,7 @@ jobs:
           limit=$(python -c 'import json; print(max(0,min(100,int(json.load(open("settings.json"))["translationLimit"]))))')
           python scripts/translate.py --limit "$limit" --candidate "$TARGET_CANDIDATE"
       - name: Reserve opt-in AI budget
-        if: vars.AI_ANALYSIS_ENABLED == 'true' && ((github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'ai-review' || inputs.mode == 'ai-benchmark')))
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'ai-benchmark') || (vars.AI_ANALYSIS_ENABLED == 'true' && ((github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'ai-review'))))
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AI_ENABLED: 'true'
@@ -189,7 +189,7 @@ jobs:
             git push origin HEAD:main
           fi
       - name: Analyze reserved public excerpts
-        if: vars.AI_ANALYSIS_ENABLED == 'true' && ((github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'ai-review' || inputs.mode == 'ai-benchmark')))
+        if: (github.event_name == 'workflow_dispatch' && inputs.mode == 'ai-benchmark') || (vars.AI_ANALYSIS_ENABLED == 'true' && ((github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'ai-review'))))
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           AI_ENABLED: 'true'
