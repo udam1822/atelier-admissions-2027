@@ -115,7 +115,7 @@ elif a.execute:
      row['models'][model]={'categoryCorrect':result['category']==sample['expected'],
        'literalQuote':literal(result['quote'],sample['quote']),'result':result}
     results.append(row)
-   except Exception as e:results.append({'id':sample['id'],'error':type(e).__name__})
+   except Exception as e:results.append({'id':sample['id'],'error':str(e) if isinstance(e,RuntimeError) and re.fullmatch(r'api_http_\d{3}|incomplete_response|no_output',str(e)) else type(e).__name__})
   save(ROOT/'site/data/ai-benchmark-results.json',{'at':now(),'samples':results,'humanTranslationReviewRequired':True})
   reservation['finished']=now()
   reservation['usage']={k:sum(int(u.get(k,0) or 0) for u in usage) for k in ('input_tokens','output_tokens')}
