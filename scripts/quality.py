@@ -18,7 +18,7 @@ def numbers(text):
  text=unicodedata.normalize('NFKD',str(text or '')).casefold()
  text=''.join(c for c in text if not unicodedata.combining(c))
  text=re.sub(r'(?<=\d)(?:er|e|ème)\b','',text)
- result=set(re.findall(r'\d+',text))
+ result={str(int(x)) for x in re.findall(r'\d+',text)}
  for i,month in enumerate(MONTHS,1):
   normalized=''.join(c for c in unicodedata.normalize('NFKD',month) if not unicodedata.combining(c))
   if re.search(r'\b'+normalized+r'\b',text):result.add(str(i))
@@ -59,12 +59,13 @@ def inspect(record,source=None,source_result=None):
   if a and b-a:flags.append('added_numbers')
   if a-b:flags.append('missing_numbers')
  if source and source.get('schoolId') and record.get('schoolId') and source['schoolId']!=record['schoolId']:flags.append('school_mismatch')
+ if source and re.search(r'post[-_ ]?dipl[oô]me|post[-_ ]?master|doctorat|/master(?:/|[-_])',source.get('url',''),re.I):flags.append('non_first_year')
  year=record.get('session')
  explicit=re.search(r'\b(202[0-9])\s*[/–-]\s*(?:20)?(2[0-9])\b',fr)
  if explicit and str(year).isdigit() and int(year)!=int(explicit.group(1)):flags.append('year_mismatch')
  if source_result and source_result.get('state')=='not_found':flags.append('source_not_matched')
  if source_result and source_result.get('state')=='unavailable':flags.append('source_unavailable')
- blocking={'program_label_only','unrelated_name','repeated_translation','mixed_script_translation','school_mismatch','year_mismatch','source_not_matched','added_numbers','missing_numbers'}
+ blocking={'non_first_year','program_label_only','unrelated_name','repeated_translation','mixed_script_translation','school_mismatch','year_mismatch','source_not_matched','added_numbers','missing_numbers'}
  if date_supported(record):blocking.discard('missing_numbers')
  return {'flags':sorted(set(flags)),'blocked':bool(set(flags)&blocking),
          'state':'needs_review' if flags or not source_result or source_result.get('state')!='matched' else 'source_matched',

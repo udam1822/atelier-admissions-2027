@@ -167,7 +167,7 @@ def classify(line):
     pairs = [("bourse|boursier","장학금"),("logement|hébergement","주거 지원"),
       ("français|francais|delf|dal[f]|\btcf\b","프랑스어"),("portfolio|dossier artistique","포트폴리오"),
       ("épreuve écrite|epreuve ecrite|examen écrit|\bécrit","필기 시험"),
-      ("épreuve pratique|épreuve plastique|expression plastique|pratique artistique","실기 시험"),
+      ("épreuve pratique|épreuve plastique|épreuve de pratique artistique","실기 시험"),
       ("entretien|oral|jury","면접"),("frais de scolarité|droits d.inscription|tarif de scolarité","등록금"),
       ("frais|tarif|euros|€","지원 비용"),("résultats|admission définitive|liste des admis","합격 발표"),
       ("ouverture des inscriptions|début des inscriptions|formulez vos vœux","지원 시작"),

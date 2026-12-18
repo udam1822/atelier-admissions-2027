@@ -98,6 +98,10 @@ def main():
     for c in state['candidates']:
         for e in c.get('evidence',[]):
             known[(e.get('sourceId'),digest(c.get('quote','')))]=c
+    published={}
+    for f in state['facts']:
+        if f.get('session')==2027 and f.get('fr'):
+            published[(f.get('schoolId'),quote_key(f['fr']))]=f
     equivalent={}
     for c in state['candidates']:
         if c.get('method','crawler')=='crawler' and c.get('change')!='removed':
@@ -106,6 +110,12 @@ def main():
     stamp=now(); start=time.monotonic()
     stats={'at':stamp,'checked':0,'ok':0,'failed':0,'new':0,'changed':0,'removed':0,'apiError':None}
     def candidate(src,quote,change,page=None,session=None,method='crawler',direct=None,before=None):
+        reviewed=published.get((src.get('schoolId'),quote_key(quote)))
+        if reviewed and session==reviewed.get('session') and change!='removed':
+            if not any(e.get('sourceId')==src['id'] for e in reviewed.get('evidence',[])):
+                reviewed.setdefault('evidence',[]).append({'sourceId':src['id'],'page':page,'checkedAt':stamp})
+                state['history'].append({'at':stamp,'sourceId':src['id'],'change':'linked_source','factId':reviewed['id']})
+            return
         key=(src['id'],digest(quote))
         if key in known and change!='removed':return
         category='교육과정' if method=='official_api' else fetch.classify(quote)

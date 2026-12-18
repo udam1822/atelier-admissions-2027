@@ -24,6 +24,7 @@ function safeKo(r){
 function safeHistory(t){return /박근혜|문재인|윤석열|이명박|김대중|노무현/.test(t||'')?'번역 검토 보류':(t||'')}
 function displayStatus(r){return r?.quality?.state==='needs_review'?'review':(r?.status||'review')}
 function schoolProgress(id){
+ if(school(id)?.admissionsNotice)return '모집 여부 확인 필요';
  let f=data.facts.filter(x=>x.schoolId===id&&x.session===2027);
  let c=data.candidates.filter(x=>x.schoolId===id&&x.session===2027&&x.change!=='removed');
  return f.some(x=>x.status==='confirmed'&&(!x.quality||(!x.quality.blocked&&x.quality.sourceCheck?.state==='matched')))?'2027 확인 완료':(f.length||c.length)?'2027 검토 중':'2027 확인 대기';

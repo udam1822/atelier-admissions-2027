@@ -29,9 +29,9 @@ function sourceLinks(s){
  const home=s.homepage,admit=all.filter(x=>x.kind==='admissions'&&ok(x)&&/admission|concours|candidature|inscription|entrée/i.test(x.url+' '+x.title)).slice(0,3);
  const pdf=all.filter(x=>x.kind==='pdf'&&ok(x)&&/concours|admission|règlement|notice|candidature/i.test(x.url+' '+x.title)).slice(0,3);
  const forms=all.filter(x=>ok(x)&&/formulaire|dossier.de.candidature|fiche.de.candidature/i.test(x.url+' '+x.title)).slice(0,3);
- const parcours=[...new Set(data.candidates.filter(c=>c.schoolId===s.id&&c.method==='official_api'&&c.directPage).map(c=>c.directPage))].slice(0,3);
+ const parcours=[...new Set([...all.filter(x=>x.kind==='parcoursup'&&(x.indexedAt||['ok','indexed'].includes(data.checks[x.id]?.state))).map(x=>x.url),...data.candidates.filter(c=>c.schoolId===s.id&&c.method==='official_api'&&c.directPage).map(c=>c.directPage)])].slice(0,6);
  const group=(label,links)=>'<div><b>'+h(label)+'</b><div class="ext-links">'+(links.join('')||'<span class="map-note">확인된 링크 없음</span>')+'</div></div>';
- return '<section class="ext-panel"><div class="eyebrow">OFFICIAL LINKS</div><h3>공식 링크</h3>'+
+ return (s.admissionsNotice?'<p class="map-note">'+h(s.admissionsNotice.text)+' '+link(s.admissionsNotice.url,'공식 기록')+'</p>':'')+'<section class="ext-panel"><div class="eyebrow">OFFICIAL LINKS</div><h3>공식 링크</h3>'+
  group('학교 공식 홈페이지',home&&all.some(x=>x.url.replace(/\/$/,'')===home.replace(/\/$/,'')&&ok(x))?[extLink(home,'학교 홈페이지')]:[])+
  group('학교 입학 안내',admit.map(x=>extLink(x.url,x.title||'입학 안내')))+
  group('Parcoursup 개별 모집',parcours.map((u,i)=>extLink(u,'모집 페이지 '+(i+1))))+
@@ -82,7 +82,7 @@ function eventRows(){
 }
 function filteredEvents(){return eventRows().filter(f=>(calFilters.school==='all'||(f.schoolId||'national')===calFilters.school)&&(calFilters.type==='all'||f.kind===calFilters.type)&&(calFilters.status==='all'||f.status===calFilters.status))}
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-function eventInfo(f){return '<p><b>'+h(name(school(f.schoolId)))+' · '+h(f.kind)+'</b></p><p>'+(f.dateQualifier==='before'?'기한 전 · ':'')+h(f.start)+(f.end!==f.start?' ~ '+h(f.end):'')+' '+h(f.time||'시간 미확인')+'</p><p>'+h(f.ko||f.title)+'</p>'+badge(f.status)+' <span>'+h(f.session||'학년도 미확인')+'</span>'+
+function eventInfo(f){return '<p><b>'+h(name(school(f.schoolId)))+' · '+h(f.kind)+'</b></p><p>'+(f.dateQualifier==='before'?'기한 전 · ':'')+h(f.start)+(f.end!==f.start?' ~ '+h(f.end):'')+' '+h(f.time||'시간 미확인')+'</p><p>'+h(safeKo(f)||f.title||'번역 검토 대기')+'</p>'+badge(f.status)+' <span>'+h(f.session||'학년도 미확인')+'</span>'+
  '<div class="ext-links">'+(f.schoolId?'<a class="ext-link" href="#school/'+h(f.schoolId)+'">학교 상세</a>':'')+(f.evidence||[]).map(e=>src(e.sourceId)?extLink(src(e.sourceId).url,'공식 출처'):'').join('')+'</div>'}
 function calSelect(key,options){return '<select aria-label="'+h(key)+'" data-cal-filter="'+key+'">'+options.map(([v,l])=>'<option value="'+h(v)+'" '+(calFilters[key]===v?'selected':'')+'>'+h(l)+'</option>').join('')+'</select>'}
 calendar=function(){
@@ -177,7 +177,7 @@ admin=function(){
  '<section class="ext-panel"><h3>수집 실행</h3><p>전체 또는 특정 학교를 선택하고 Run workflow를 누르세요. 자동 수집은 매일 실행됩니다.</p><div class="ext-links">'+workflowLink()+extLink(repoUrl()+'/actions','전체 실행 기록')+'</div></section>'+
  '<section class="ext-panel"><h3>정보 등록 및 검토</h3><p>공개 공식 출처와 원문을 입력하고 GitHub 양식을 제출하세요. 승인 전에는 기존 확정 정보를 변경하지 않습니다.</p><div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+issueLink('PDF 또는 원문 등록','PDF 또는 원문 등록')+issueLink('미공개 확인 등록','미공개 확인')+issueLink('공식 출처 추가','공식 출처 추가')+'<a class="ext-link" href="#manual">수동 확인 센터</a></div></section>'+
  '<section class="ext-panel"><h3>자동 실행과 설정</h3><p>수집 실행 화면의 Run workflow에서 schedule-settings를 선택해 1일, 2일, 7일 간격을 설정하세요. school-settings로 학교별 자동 수집을 켜거나 끌 수 있습니다.</p><div class="ext-links">'+workflowLink()+'<a class="ext-link" href="#help">사용 방법</a></div></section>'+
- '<section class="ext-panel"><h3>AI 분석과 품질 검토</h3><p>AI 분석은 기본적으로 꺼져 있습니다. 유료 실행 전 설정 안내와 예상 비용을 확인하세요.</p><div class="ext-links">'+extLink(repoUrl()+'/blob/main/AI-SETUP-KO.md','AI 설정 안내')+extLink(repoUrl()+'/blob/main/QUALITY-REPORT.md','데이터 품질 보고서')+workflowLink()+'</div></section>'+
+ '<section class="ext-panel"><h3>AI 분석과 품질 검토</h3><p>AI 분석은 기본적으로 꺼져 있습니다. 유료 실행 전 설정 안내와 예상 비용을 확인하세요.</p><div class="ext-links"><a class="ext-link" href="./research.html">2027 학교별 점검 결과</a>'+extLink(repoUrl()+'/blob/main/AI-SETUP-KO.md','AI 설정 안내')+extLink(repoUrl()+'/blob/main/QUALITY-REPORT.md','데이터 품질 보고서')+workflowLink()+'</div></section>'+
  '<section class="ext-panel"><h3>접근 실패 출처</h3><p>'+data.sources.filter(s=>data.checks[s.id]&&data.checks[s.id].state!=='ok').length+'건의 상태를 수동 확인 센터에서 확인하세요.</p><a class="ext-link" href="#manual">수동 확인 센터</a></section>');
 };
 fetch('./data/locations.json').then(r=>r.json()).then(x=>{

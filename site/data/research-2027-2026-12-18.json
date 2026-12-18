@@ -1,0 +1,1480 @@
+{
+  "at": "2026-12-18T07:19:30+00:00",
+  "schools": {
+    "nice": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.villa-arson.org",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 3,
+      "name": "니스 빌라 아르송",
+      "officialName": "École nationale supérieure d’art de Nice – Villa Arson",
+      "reviewedLinks": [
+        "https://villa-arson.fr/ecole/admission-et-inscription/entrer-en-premiere-annee/"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26193"
+      ]
+    },
+    "nancy": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.ensa-nancy.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 2,
+      "name": "낭시 보자르",
+      "officialName": "École nationale supérieure d’art et de design de Nancy",
+      "reviewedLinks": [
+        "https://ensad-nancy.eu/admissions/"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=44518",
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26191",
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=44519"
+      ]
+    },
+    "ensci": {
+      "read": 9,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.ensci.com",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensci.com/ecole/admissions",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensci.com/en/school/admissions",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensci.com/ecole/admissions/bourses",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensci.com/fileadmin/content_uploads/site_web_2016_2018/International/ENSCI_FACTSHEET_2026.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensci.com/fileadmin/content_uploads/site_web_2016_2018/International/programme_S1_2022-2023_en-GB.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensci.com/en/school/admissions/scholarships",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensci.com/formations/designer-textile/diplome",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensci.com/formations/createur-industriel/diplome",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "파리 산업디자인학교",
+      "officialName": "École nationale supérieure de création industrielle",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "arles": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.ensp-arles.com",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "아를 사진학교",
+      "officialName": "École nationale supérieure de la photographie",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "aix": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.ecole-art-aix.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "엑상프로방스 보자르",
+      "officialName": "École supérieure d’art d’Aix-en-Provence",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "bourges": {
+      "read": 7,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.ensa-bourges.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://ensa-bourges.fr/2026/12/14/ouverture-des-admissions-2027/",
+          "state": "read"
+        },
+        {
+          "url": "https://ensa-bourges.fr/2026/12/14/journees-portes-ouvertes-2027/",
+          "state": "read"
+        },
+        {
+          "url": "https://ensa-bourges.fr/admissions/",
+          "state": "read"
+        },
+        {
+          "url": "https://ensa-bourges.fr/wp-content/uploads/2026/01/Questionnaire_admissions_2026.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://ensa-bourges.fr/wp-content/uploads/2026/01/Deja_inscrit_ENSA.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://ensa-bourges.fr/admission/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 2,
+      "name": "부르주 보자르",
+      "officialName": "École nationale supérieure d’art de Bourges",
+      "reviewedLinks": [
+        "https://ensa-bourges.fr/admission/"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26172"
+      ]
+    },
+    "amiens": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esad-amiens.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "아미앵 보자르",
+      "officialName": "École supérieure d’art et de design d’Amiens-Métropole",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "ensad-paris": {
+      "read": 9,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.ensad.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad.fr/fr/appel-candidatures-2027-exposition-la-jeune-garde-lhonneur-festival-du-dessin-darles",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad.fr/fr/actualites-projets/actualites?field_categorie_target_id=13&sort_bef_combine=Date_DESC",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad.fr/fr/les-rencontres-des-savoir-faire-la-matiere-mise-nu-0",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad.fr/sites/default/files/2026-04/ENSAD_Prof_dessin_2026_0.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad.fr/sites/default/files/2026-04/FICHE_DE_POSTE_BIBLIO_catalogage_avril26.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad.fr/fr/taxonomy/term/13",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad.fr/fr/appel-candidatures-26-27-post-diplome-artiste-intervenante-en-milieu-scolaire-aims",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad.fr/fr/appel-candidature-prix-revelation-design-adagp-2026",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "파리 장식미술학교",
+      "officialName": "École nationale supérieure des arts décoratifs",
+      "reviewedLinks": [],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26545"
+      ]
+    },
+    "avignon": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esa-avignon.fr",
+          "state": "unavailable",
+          "reason": "[Errno 8] nodename nor servname provided, or not known"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "아비뇽 보자르",
+      "officialName": "École supérieure d’art d’Avignon",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "paris": {
+      "read": 9,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://beauxartsparis.fr/",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsparis.fr/fr/admission/entree-premiere-annee",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsparis.fr/fr/admission/entree-encours-etude",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsparis.fr/en/admission/entree-premiere-annee",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsparis.fr/sites/default/files/2026-10/guide_mobilit%C3%A9_internationale_26-27.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsparis.fr/sites/default/files/2026-12/2026-fiche-Ouvrier-polyvalent-HF.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsparis.fr/en/admission/entree-encours-etude",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsparis.fr/fr/la-lettre-des-beaux-arts-inscription",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsparis.fr/fr/contactez-nous",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 4,
+      "name": "파리 보자르",
+      "officialName": "École nationale supérieure des Beaux-Arts de Paris",
+      "reviewedLinks": [
+        "https://beauxartsparis.fr/fr/admission/entree-premiere-annee"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26195"
+      ]
+    },
+    "eesi": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.eesi.eu",
+          "state": "unavailable",
+          "reason": "텍스트가 없습니다. 스캔 PDF는 OCR 수동 확인이 필요합니다"
+        }
+      ],
+      "reviewedFacts": 3,
+      "name": "앙굴렘·푸아티에 EESI",
+      "officialName": "École européenne supérieure de l’image",
+      "reviewedLinks": [
+        "https://www.eesi.eu/site/spip.php?rubrique213="
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26177",
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26174"
+      ]
+    },
+    "limoges": {
+      "read": 8,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.ensad-limoges.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad-limoges.fr/admission/concours-dentree/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad-limoges.fr/admission/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad-limoges.fr/admission/entrer-a-lecole/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad-limoges.fr/wp-content/uploads/2026/12/Guide-Parcoursup.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad-limoges.fr/wp-content/uploads/2026/12/Rapport-public-2026-de-Parcoursup-pour-Ensad-Limoges.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad-limoges.fr/admission/frais-de-scolarite/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensad-limoges.fr/admission/bien-vivre-a-limoges/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "리모주 보자르",
+      "officialName": "École nationale supérieure d’art et de design de Limoges",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "nantes": {
+      "read": 7,
+      "unavailable": 2,
+      "sources": [
+        {
+          "url": "https://beauxartsnantes.fr/",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsnantes.fr/node/6939",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsnantes.fr/enseignement/admissions",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsnantes.fr/enseignement/admissions-0",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsnantes.fr/sites/default/files/2026-03/Criteres%20entree%20en%202nd%20cycle%20commission%20DNSEP.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://beauxartsnantes.fr/sites/default/files/2026-02/2026_Feuillet%20Concours.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://scolarite.beauxartsnantes.fr/inscription/form/sp:6/cs:17|41",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        },
+        {
+          "url": "https://scolarite.beauxartsnantes.fr/inscription/form/sp:5/cs:17|39",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        },
+        {
+          "url": "https://beauxartsnantes.fr/international/beaux-arts-international",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "낭트 보자르",
+      "officialName": "École des Beaux-Arts de Nantes Saint-Nazaire",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "eesab": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.eesab.fr",
+          "state": "unavailable",
+          "reason": "텍스트가 없습니다. 스캔 PDF는 OCR 수동 확인이 필요합니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "브르타뉴 보자르",
+      "officialName": "École européenne supérieure d’art de Bretagne",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "cambrai": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esa-cambrai.net",
+          "state": "unavailable",
+          "reason": "[Errno 8] nodename nor servname provided, or not known"
+        }
+      ],
+      "reviewedFacts": 3,
+      "name": "캉브레 보자르",
+      "officialName": "École supérieure d’art de Cambrai",
+      "reviewedLinks": [
+        "https://www.esac-cambrai.net/wordpress/sinscrire-a-lesac/"
+      ],
+      "parcoursupLinks": []
+    },
+    "reims": {
+      "read": 7,
+      "unavailable": 2,
+      "sources": [
+        {
+          "url": "https://esad-reims.fr/",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-reims.fr/fr/admission/premiere-annee/",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-reims.fr/fr/admission/resultats-concours-entree-1re-annee/",
+          "state": "unavailable",
+          "reason": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://esad-reims.fr/fr/admission/",
+          "state": "unavailable",
+          "reason": "텍스트가 없습니다. 스캔 PDF는 OCR 수동 확인이 필요합니다"
+        },
+        {
+          "url": "https://esad-reims.fr/wp-content/uploads/2026/10/Rapport-public-2026.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-reims.fr/wp-content/uploads/2025/06/esad-de-reims-la-strategie-internationale.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-reims.fr/fr/admission/resultats-commission-equivalence-4e-annee-25-26/",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-reims.fr/fr/admission/resultats-commission-equivalence-2e-annee/",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-reims.fr/fr/admission/resultats-comission-equivalence-4e-annee/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 4,
+      "name": "랭스 보자르",
+      "officialName": "École supérieure d’art et de design de Reims",
+      "reviewedLinks": [
+        "https://esad-reims.fr/fr/admission/premiere-annee/"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26197"
+      ]
+    },
+    "annecy": {
+      "read": 5,
+      "unavailable": 3,
+      "sources": [
+        {
+          "url": "https://www.esaaa.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esaaa.fr/esaaa/etudes/livret-des-etudes/programme-etudes-2026-2027/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esaaa.fr/esaaa/agenda/conference-camille-bosque/",
+          "state": "read"
+        },
+        {
+          "url": "https://scolarite.esaaa.fr/inscription/form/sp:18/cs:1%7C1",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        },
+        {
+          "url": "https://www.esaaa.fr/wp-content/uploads/2026/10/Incoming-students_course-cat_2026-2027-BA-ART.pdf",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        },
+        {
+          "url": "https://www.esaaa.fr/wp-content/uploads/2026/11/ESAAA_Fact-sheet-2026-2027-02.11.pdf",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        },
+        {
+          "url": "https://www.esaaa.fr/esaaa/etudes/inscription-et-admission/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esaaa.fr/esaaa/professionnalisation/insertion-pro-post-diplome/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "안시 보자르",
+      "officialName": "École supérieure d’art de l’agglomération d’Annecy",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "valenciennes": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esad-valenciennes.fr",
+          "state": "unavailable",
+          "reason": "HTTP Error 403: Forbidden"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "발랑시엔 보자르",
+      "officialName": "École supérieure d’art et de design de Valenciennes",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "fresnoy": {
+      "read": 7,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.lefresnoy.net",
+          "state": "read"
+        },
+        {
+          "url": "https://www.lefresnoy.net/documents/institution-et-concours/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.lefresnoy.net/institution-et-concours/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.lefresnoy.net/ecole/procedure-de-selection/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.lefresnoy.net/app/uploads/2026/11/LeFresnoy-Concours-2027-Depliant-WEB-2.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.lefresnoy.net/app/uploads/2026/10/ANNONCE-DE-STAGE-Assistant·e-de-communication-janvier-2027.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.lefresnoy.net/en/school/admissions/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "르 프레누아",
+      "officialName": "Le Fresnoy – Studio national des arts contemporains",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "fructidor": {
+      "read": 1,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.emafructidor.com",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "샬롱쉬르손 프뤽티도르",
+      "officialName": "École media art Fructidor",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "tourcoing": {
+      "read": 4,
+      "unavailable": 2,
+      "sources": [
+        {
+          "url": "https://www.esa-n.info",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-n.info/post/concours-d-entrée-2027-l-épreuve-plastique",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-n.info/au-concours-d-entrée-de-l-esä",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-n.info/en-commission-d-admission-d-équivalence",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-n.info/_files/ugd/08a663_0a959e9fbb8d4cb49e6c48379a6e1308.pdf",
+          "state": "unavailable",
+          "reason": "등록된 기관 도메인 밖으로 이동했습니다"
+        },
+        {
+          "url": "https://www.esa-n.info/_files/ugd/08a663_7bafa424aa444a3da211159086c5ba08.pdf",
+          "state": "unavailable",
+          "reason": "등록된 기관 도메인 밖으로 이동했습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "됭케르크·투르쿠앵 보자르",
+      "officialName": "École supérieure d’art de Dunkerque-Tourcoing",
+      "reviewedLinks": [],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=19445",
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=29147"
+      ]
+    },
+    "besancon": {
+      "read": 8,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.isba-besancon.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isba-besancon.fr/admissions",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isba-besancon.fr/journal/journee-porte-ouverte-samedi-30-janvier-2027",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isba-besancon.fr/formations/dispositif-de-soutien",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isba-besancon.fr/media/pages/admissions/05592c634e-1794833238/formulaire-inscription-derogation-2027.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isba-besancon.fr/media/pages/journal/appel-a-candidatures-prix-mignotgraphie/f5a5422891-1793887884/appel-a-candidatures-prix-mignotgraphie-2027.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isba-besancon.fr/journal/appel-a-candidatures-prix-mignotgraphie",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isba-besancon.fr/journal/appels-a-candidatures-residences-en-atelier",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 2,
+      "name": "브장송 보자르",
+      "officialName": "Institut supérieur des beaux-arts de Besançon/Franche-Comté",
+      "reviewedLinks": [
+        "https://www.isba-besancon.fr/admissions"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26180"
+      ]
+    },
+    "reunion": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esareunion.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "레위니옹 보자르",
+      "officialName": "École supérieure d’art de la Réunion",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "lyon": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.enba-lyon.fr",
+          "state": "unavailable",
+          "reason": "[Errno 8] nodename nor servname provided, or not known"
+        }
+      ],
+      "reviewedFacts": 2,
+      "name": "리옹 보자르",
+      "officialName": "École nationale supérieure des beaux-arts de Lyon",
+      "reviewedLinks": [
+        "https://www.ensba-lyon.fr/actualite_admission-2027-2028---1re-annee---concours-d-entree"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26188"
+      ]
+    },
+    "marseille": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esadmm.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "마르세유 보자르",
+      "officialName": "École supérieure d’art et de design Marseille-Méditerranée",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "lorraine": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esae.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "로렌 보자르",
+      "officialName": "École supérieure d’art de Lorraine",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "basque": {
+      "read": 7,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.esa-paysbasque.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-paysbasque.fr/admission.html",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-paysbasque.fr/doc/ESAPB-202728-PREPAS-S1_Concours-d-entree form.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-paysbasque.fr/doc/ESAPB-202728-DNA-S1_Concours-d-entree form.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-paysbasque.fr/doc/202728-ESAPB-FR-COMMISSIONS-A4_Formulaire.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-paysbasque.fr/doc/202728-ESAPB-EN-COMMISSIONS-A4_Formulaire.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esa-paysbasque.fr/jpo/doc/202507_Concours-S2_Sujets.pdf",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 1,
+      "name": "바스크 보자르",
+      "officialName": "École supérieure d’art Pays Basque",
+      "reviewedLinks": [
+        "https://www.esa-paysbasque.fr/admission.html"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26171"
+      ]
+    },
+    "montpellier": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esbama.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "몽펠리에 보자르",
+      "officialName": "École supérieure des beaux-arts de Montpellier Agglomération",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "nimes": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esba-nimes.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "님 보자르",
+      "officialName": "École supérieure des beaux-arts de Nîmes",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "orleans": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esad-orleans.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 2,
+      "name": "오를레앙 보자르",
+      "officialName": "École supérieure d’art et de design d’Orléans",
+      "reviewedLinks": [
+        "https://esadorleans.fr/admissions/examen-dentree-en-premiere-annee-design-dna-session-2027/"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=12030"
+      ]
+    },
+    "perpignan": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.epcc-heart.eu",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "페르피냥 보자르",
+      "officialName": "Haute école d’art du Roussillon",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "saintetienne": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esadse.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 4,
+      "name": "생테티엔 보자르",
+      "officialName": "Cité du design – École supérieure d’art et design",
+      "reviewedLinks": [
+        "https://citedudesign.com/fr/esad-saint-etienne/admissions/concours-dentree"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26292"
+      ]
+    },
+    "dijon": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.ensa-dijon.fr",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        }
+      ],
+      "reviewedFacts": 2,
+      "name": "디종 보자르",
+      "officialName": "École nationale supérieure d’art de Dijon",
+      "reviewedLinks": [
+        "https://www.ensad-dijon.fr/wp-content/uploads/2026/10/2027_concoursdentreeen1ereannee.pdf"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26184"
+      ]
+    },
+    "clermont": {
+      "read": 9,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.esacm.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esacm.fr/admissions/en-premiere-annee/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esacm.fr/actu/conference-creart-2027/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esacm.fr/admissions/en-bref/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esacm.fr/wp-content/uploads/2026/06/Bulletin-dinscription-Ateliers-prepa26-27.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esacm.fr/wp-content/uploads/2026/06/bulletin-Stages-Prepa-2027.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esacm.fr/vae/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esacm.fr/english/admissions/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esacm.fr/admissions/en-troisieme-cycle/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 1,
+      "name": "클레르몽 보자르",
+      "officialName": "École supérieure d’art de Clermont Métropole",
+      "reviewedLinks": [
+        "https://www.esacm.fr/admissions/en-premiere-annee/"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26183"
+      ]
+    },
+    "cergy": {
+      "read": 8,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.ensapc.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensapc.fr/fr/admissions/frais-de-scolarite-2026-2027/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensapc.fr/en/admissions/tuition-fees-2026-2027/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensapc.fr/fr/admissions/premiere-annee/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensapc.fr/wp-content/uploads/2026/10/Fiche-de-poste-adjoint·e-au-secretaire-general-ENSAPC.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensapc.fr/wp-content/uploads/2017/10/ENSAPC-LIVRET-ETUDIANT-2017-18-web1.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensapc.fr/wp-content/uploads/2026/01/DOSSIER-DINSCRIPTION-AU-CONCOURS-DENTREE-EN-1ere-ANNEE.pdf",
+          "state": "unavailable",
+          "reason": "텍스트가 없습니다. 스캔 PDF는 OCR 수동 확인이 필요합니다"
+        },
+        {
+          "url": "https://www.ensapc.fr/fr/admissions/premiere-annee",
+          "state": "read"
+        },
+        {
+          "url": "https://www.ensapc.fr/en/admissions/premiere-annee/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "세르지 보자르",
+      "officialName": "École nationale supérieure d’art de Paris-Cergy",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "talm": {
+      "read": 0,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.esba-talm.fr",
+          "state": "unavailable",
+          "reason": "[Errno 8] nodename nor servname provided, or not known"
+        }
+      ],
+      "reviewedFacts": 2,
+      "name": "투르·앙제·르망 보자르",
+      "officialName": "École supérieure des beaux-arts Tours Angers Le Mans",
+      "reviewedLinks": [
+        "https://esad-talm.fr/fr/node/2710"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25232",
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=25237"
+      ]
+    },
+    "martinique": {
+      "read": 7,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://cca-martinique.com/",
+          "state": "read"
+        },
+        {
+          "url": "https://cca-martinique.com/admission-premiere-annee/",
+          "state": "read"
+        },
+        {
+          "url": "https://cca-martinique.com/pre-rentree-2026/",
+          "state": "read"
+        },
+        {
+          "url": "https://cca-martinique.com/admissions/",
+          "state": "read"
+        },
+        {
+          "url": "https://cca-martinique.com/admissions/inscription-administrative/",
+          "state": "read"
+        },
+        {
+          "url": "https://cca-martinique.com/admissions/en-cours-cursus/",
+          "state": "read"
+        },
+        {
+          "url": "https://cca-martinique.com/admissions/auditeurs-libres/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "마르티니크 예술학교",
+      "officialName": "Campus caribéen des arts",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "grenoble": {
+      "read": 7,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.esad-gv.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-gv.fr/rejoindre-lesad/",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-gv.fr/livret-de-letudiant/",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-gv.fr/epreuves-admissibilite/",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-gv.fr/wp-content/uploads/2026/07/Livret-etudiant-26-27-Final-brochure.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-gv.fr/wp-content/uploads/2026/07/Livret-etudiant-26-27-Final-Reglement-interieur.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-gv.fr/cursus/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "그르노블·발랑스 보자르",
+      "officialName": "École supérieure d’art et design Grenoble-Valence",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "havre": {
+      "read": 9,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.esadhar.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://esadhar.fr/actu/nouveau-cours-publics-histoire-de-lart/",
+          "state": "read"
+        },
+        {
+          "url": "https://esadhar.fr/admissions/concours-1ere-annee-base/",
+          "state": "read"
+        },
+        {
+          "url": "https://esadhar.fr/actu/conference-avec-pia-melissa-laroche/",
+          "state": "read"
+        },
+        {
+          "url": "https://esadhar.fr/wp-content/uploads/2026/07/Bureau-International-reglement-d_attributions-des-bourses-Erasmus-departs-en-mobilite-etudiante-2026-2027_V1_both-signed.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://esadhar.fr/wp-content/uploads/2026/02/international_guide_esadhar_new.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://esadhar.fr/actu/vae-2027-ouverture-inscription/",
+          "state": "read"
+        },
+        {
+          "url": "https://esadhar.fr/actu/concours-dentree-2026-phase-complementaire-campus-le-havre/",
+          "state": "read"
+        },
+        {
+          "url": "https://esadhar.fr/actu/commission-dadmission-et-dequivalence-bis-2026campus-le-havre/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "르아브르·루앙 보자르",
+      "officialName": "École supérieure d’art et design Le Havre-Rouen",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "hear": {
+      "read": 7,
+      "unavailable": 2,
+      "sources": [
+        {
+          "url": "https://www.hear.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.hear.fr/admissions/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.hear.fr/admissions/arts-visuels-adm/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.hear.fr/admissions/musique/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.hear.fr/wp-content/uploads/2026/03/Admissions-2026_Procedure-candidature-derogations-1.pdf",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        },
+        {
+          "url": "https://www.hear.fr/wp-content/uploads/2026/07/International_student_handbook_25-26.pdf",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        },
+        {
+          "url": "https://www.hear.fr/admissions/arts-visuels-adm/entree-en-equivalence/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.hear.fr/admissions/resultats-admissions/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.hear.fr/admissions/musique/candidats-hors-europe/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "스트라스부르·뮐루즈 보자르",
+      "officialName": "Haute École des Arts du Rhin",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "pyrenees": {
+      "read": 9,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://esad-pyrenees.fr/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esapyrenees.fr/enseignement-superieur/admission",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esapyrenees.fr/ateliers-et-cours-publics/inscriptions",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-pyrenees.fr/enseignement-superieur/admission",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esapyrenees.fr/media/pages/enseignement-superieur/admission/ca7abd1f8d-1796996470/reglement_2027_admission.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-pyrenees.fr/media/pages/enseignement-superieur/admission/ca7abd1f8d-1796996470/reglement_2027_admission.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-pyrenees.fr/ateliers-et-cours-publics/inscriptions",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-pyrenees.fr/travaux",
+          "state": "read"
+        },
+        {
+          "url": "https://esad-pyrenees.fr/international/missions",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 5,
+      "name": "피레네 보자르",
+      "officialName": "École supérieure d’art et de design des Pyrénées",
+      "reviewedLinks": [
+        "https://esad-pyrenees.fr/enseignement-superieur/admission"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26318",
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26317"
+      ]
+    },
+    "toulouse": {
+      "read": 7,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.isdat.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isdat.fr/admission-vie-etudiante/admission-formation-initiale/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isdat.fr/admission-vie-etudiante/admission-formation-initiale/art-design-designgraphique/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isdat.fr/admission-vie-etudiante/admission-formation-initiale/musique/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isdat.fr/content/uploads/2026/10/appel_candidature_exposition_galerieduphilosophe_carla_bayle.pdf",
+          "state": "unavailable",
+          "reason": "robots.txt에서 자동 접근을 허용하지 않거나 정책을 확인할 수 없습니다"
+        },
+        {
+          "url": "https://www.isdat.fr/admission-vie-etudiante/admission-formation-initiale/musique/inscription-dnspm/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isdat.fr/admission-vie-etudiante/admission-formation-initiale/musique/inscription-de/",
+          "state": "read"
+        },
+        {
+          "url": "https://www.isdat.fr/admission-vie-etudiante/admission-formation-initiale/musique/inscription-de-acc-danse/",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 1,
+      "name": "툴루즈 보자르",
+      "officialName": "Institut supérieur des arts et du design de Toulouse",
+      "reviewedLinks": [
+        "https://www.isdat.fr/admission-vie-etudiante/admission-formation-initiale/art-design-designgraphique/"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26199"
+      ]
+    },
+    "toulon": {
+      "read": 9,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.esadtpm.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esadtpm.fr/informations-pratiques/livret-de-l-etudiant-2026-2027-396.html",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esadtpm.fr/informations-pratiques/informations-pratiques/livret-de-l-etudiant-2026-2027-396.html",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esadtpm.fr/ateliers-des-beaux-arts/inscriptions-366.html",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esadtpm.fr/uploads/tx_tspagefileshortcut/AR-PJ_reglement_interieur_esadtpm_2024__1_.PDF",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esadtpm.fr/documents/Documents/AR-PJ_reglement_interieur_esadtpm_2024__1_.PDF",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esadtpm.fr/inscriptions-et-conditions-d-admissions/les-diplomes-308.html",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esadtpm.fr/informations-pratiques/inscriptions-et-conditions-d-admissions/les-diplomes-308.html",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esadtpm.fr/informations-pratiques/etudes/inscriptions-et-conditions-d-admissions-307.html",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "툴롱 보자르",
+      "officialName": "École supérieure d’art et design Toulon Provence Méditerranée",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    },
+    "caen": {
+      "read": 9,
+      "unavailable": 0,
+      "sources": [
+        {
+          "url": "https://www.esam-c2.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esam-c2.fr/Portes-ouvertes",
+          "state": "read"
+        },
+        {
+          "url": "https://formulaire.esam-c2.fr/index.php/275262?lang=fr",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esam-c2.fr/Admission-en-1ere-annee",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esam-c2.fr/IMG/pdf/gp_cherbourg-2026-27.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esam-c2.fr/IMG/pdf/gp_caen_brochure-2026-27.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esam-c2.fr/IMG/pdf/jpo-esam-2027.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esam-c2.fr/IMG/pdf/concours_sujets_esam_2026.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://www.esam-c2.fr/IMG/pdf/2019-concours_mars_2019_esam_rapport_jury.pdf",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 1,
+      "name": "캉·셰르부르 보자르",
+      "officialName": "École supérieure d’arts et médias de Caen/Cherbourg",
+      "reviewedLinks": [
+        "https://www.esam-c2.fr/Admission-en-1ere-annee"
+      ],
+      "parcoursupLinks": [
+        "https://dossierappel.parcoursup.fr/Candidats/public/fiches/afficherFicheFormation?g_ta_cod=26261"
+      ]
+    },
+    "bordeaux": {
+      "read": 8,
+      "unavailable": 1,
+      "sources": [
+        {
+          "url": "https://www.ebabx.fr",
+          "state": "read"
+        },
+        {
+          "url": "https://ebabx.fr/insertion-professionnelle/vae-formation-continue/webinaires-formation-prepa-concours-pea-2027",
+          "state": "read"
+        },
+        {
+          "url": "https://ebabx.fr/cours-publics/stages-2027",
+          "state": "read"
+        },
+        {
+          "url": "https://dev.ebabx.fr/enseignement/publications-ecole/plaquette-ebabx-fr-eng-2026-2027",
+          "state": "unavailable",
+          "reason": "HTTP Error 404: Not Found"
+        },
+        {
+          "url": "https://ebabx.fr/media/pages/cours-publics/admissions/189c93b87a-1790778856/emploi_du_temps_cp_26_27.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://ebabx.fr/media/pages/cours-publics/admissions/e50b226883-1790778856/programme_cours_publics_2026_27_web.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://ebabx.fr/media/pages/insertion-professionnelle/vae-formation-continue/webinaires-formation-prepa-concours-pea-2027/ca7599b09e-1790778852/2webinaires_et_prepa_concours_pea_2027_bulletin_web.pdf",
+          "state": "read"
+        },
+        {
+          "url": "https://ebabx.fr/enseignement/admissions/parallele",
+          "state": "read"
+        },
+        {
+          "url": "https://ebabx.fr/enseignement/admissions/initial",
+          "state": "read"
+        }
+      ],
+      "reviewedFacts": 0,
+      "name": "보르도 보자르",
+      "officialName": "École d’enseignement supérieur d’art de Bordeaux",
+      "reviewedLinks": [],
+      "parcoursupLinks": []
+    }
+  },
+  "reviewedFacts": 44,
+  "note": "Accessible documents and manual official-page review; publication dates are not inferred.",
+  "crawl": {
+    "at": "2026-12-18T06:49:49+00:00",
+    "checked": 583,
+    "ok": 513,
+    "failed": 70,
+    "new": 133,
+    "changed": 0,
+    "removed": 3,
+    "apiError": null,
+    "remaining": 0,
+    "scope": "all"
+  },
+  "reviewedSchools": 18,
+  "datedFacts": 37,
+  "liveReadableSchools": 24
+}

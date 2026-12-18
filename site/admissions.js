@@ -27,7 +27,7 @@ function admissionYear(r){
 }
 function admissionRows(id){
  const facts=data.facts.filter(x=>x.schoolId===id).map(x=>({...x,recordType:'fact'}));
- const candidates=data.candidates.filter(x=>x.schoolId===id&&x.status!=='reviewed').map(x=>({...x,recordType:'candidate',fr:x.quote}));
+ const candidates=data.candidates.filter(x=>x.schoolId===id&&x.status!=='reviewed'&&!x.supersededBy).map(x=>({...x,recordType:'candidate',fr:x.quote}));
  return [...facts,...candidates].map(x=>({...x,year:admissionYear(x),group:admissionCategory(x.category)}));
 }
 function evidenceFor(r){
@@ -39,8 +39,8 @@ function admissionEntry(records){
  const r=records[0],evidence=new Map();
  for(const item of records)for(const e of evidenceFor(item))if(!evidence.has(e.sourceId+':'+(e.page||'')))evidence.set(e.sourceId+':'+(e.page||''),e);
  const actions=records.map(x=>'<div class="admission-record"><div class="verify">'+h(x.recordType==='fact'?'등록 정보':'수집 후보')+' · '+h(x.year||'학년도 미확인')+' · '+h(x.scope||'전형 범위 미확인')+' · '+h(stamp(x.verifiedAt||x.checkedAt||x.at))+'</div>'+
- '<details><summary>원문 및 변경 이력</summary><p lang="fr">'+h(x.fr||'원문 미등록')+'</p><p>'+h(safeKo(x)||'번역 검토 대기')+'</p>'+
- (x.history||[]).map(v=>'<p>'+h(stamp(v.at))+' · '+h(safeHistory(v.before?.ko)||'최초 등록')+' → '+h(safeHistory(v.after?.ko))+'</p>').join('')+
+ '<details><summary>원문 및 변경 이력</summary>'+(x.sourceContext?'<p lang="fr">'+h(x.sourceContext)+'</p>':'')+'<p lang="fr">'+h(x.fr||'원문 미등록')+'</p><p>'+h(safeKo(x)||'번역 검토 대기')+'</p>'+
+ '<div class="admission-sources">'+evidenceFor(x).map(e=>sourceBlock(e.sourceId,e.page,e.checkedAt)).join('')+'</div>'+(x.history||[]).map(v=>'<p>'+h(stamp(v.at))+' · '+h(safeHistory(v.before?.ko)||'최초 등록')+' → '+h(safeHistory(v.after?.ko))+'</p>').join('')+
  '</details><div class="ext-links">'+(x.recordType==='fact'?issueLink('정보 수정','기존 정보 수정',x.schoolId||'national',x.id)+issueLink('번역 수정','번역 수정',x.schoolId||'national',x.id):issueLink('검토 및 승인','검토 완료 및 승인',x.schoolId||'national',x.id))+'</div></div>').join('');
  return '<div class="admission-entry"><div class="fact-heading"><p class="fact-core">'+h(safeKo(r)||'한국어 번역 검토 대기')+'</p>'+badge(displayStatus(r))+'</div>'+
  (r.aiAnalysis?.validation==='passed'?'<p class="verify">AI 정리 초안 · 관리자 검토 필요</p><p>'+h(r.aiAnalysis.result.summary)+'</p>':'')+
@@ -52,7 +52,7 @@ function admissionGroups(rows){
  const groups=new Map();
  for(const r of rows){
   if(!groups.has(r.group))groups.set(r.group,new Map());
-  let entries=groups.get(r.group),key=norm(r.fr||r.ko||r.id)+'|'+(r.scope||'');
+  let entries=groups.get(r.group),key=r.date?[r.date,r.endDate||'',r.category,r.scope||'unknown',r.dateQualifier||''].join('|'):norm(r.fr||r.ko||r.id)+'|'+(r.scope||'');
   if(!entries.has(key))entries.set(key,[]);
   entries.get(key).push(r);
  }
@@ -88,7 +88,7 @@ document.addEventListener('toggle',e=>{
 },true);
 
 eventRows=function(){
- let raw=[...data.facts,...data.candidates.filter(c=>c.status!=='reviewed').map(c=>({...c,evidence:evidenceFor(c)}))];
+ let raw=[...data.facts,...data.candidates.filter(c=>c.status!=='reviewed'&&!c.supersededBy).map(c=>({...c,evidence:evidenceFor(c)}))];
  let unique=new Map();
  for(let r of raw){
   if(r.quality&&(r.quality.blocked||r.quality.sourceCheck?.state!=='matched'))continue;

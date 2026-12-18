@@ -10,6 +10,7 @@ class BudgetTests(unittest.TestCase):
   with tempfile.TemporaryDirectory() as tmp:
    root=Path(tmp)/'site-project'
    shutil.copytree(ROOT,root,ignore=shutil.ignore_patterns('.git','__pycache__'))
+   (root/'ai-ledger.json').write_text('{}')
    import monitor,fetch
    samples=json.loads((root/'ai-benchmark.json').read_text())
    def fake_doc(url):
