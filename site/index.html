@@ -1,19 +1,22 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f3ee"><title>Atelier Admissions · 2027</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./features.css"></head>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5f3ee"><title>Atelier Admissions · 2027</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./features.css"><link rel="stylesheet" href="./experience.css"></head>
 <body><div class="shell">
 <aside class="sidebar"><a class="brand" href="#dashboard"><span class="brand-mark">A</span><span>ATELIER<br><b>ADMISSIONS</b></span></a>
 <div class="season">FRANCE <span>·</span> SESSION 2027</div>
 <nav aria-label="주 메뉴">
-<a class="nav-link" href="#dashboard" data-nav="dashboard"><span>◫</span> 대시보드</a>
-<a class="nav-link" href="#schools" data-nav="schools"><span>▦</span> 학교 데이터베이스</a>
+<a class="nav-link" href="#dashboard" data-nav="dashboard"><span>◫</span> 홈</a>
+<a class="nav-link" href="#schools" data-nav="schools"><span>▦</span> 학교별 입시정보</a>
+<a class="nav-link" href="#categories" data-nav="categories"><span>≡</span> 카테고리별 입시정보</a>
 <a class="nav-link" href="#compare" data-nav="compare"><span>⇄</span> 학교 비교</a>
-<a class="nav-link" href="#calendar" data-nav="calendar"><span>◷</span> 일정표</a>
-<a class="nav-link" href="#updates" data-nav="updates"><span>↗</span> 변경 기록</a>
-<a class="nav-link" href="#manual" data-nav="manual"><span>✓</span> 수동 확인 센터</a>
-<a class="nav-link" href="#help" data-nav="help"><span>?</span> 사용 방법</a>
-<a class="nav-link" href="#admin" data-nav="admin"><span>⚙</span> 관리자 안내</a>
-</nav><div class="sidebar-bottom"><div class="coverage-label">SOURCE COVERAGE</div><div class="coverage"><span class="coverage-dot"></span><span id="coverage-count"></span></div><p>공식 출처를 매일 확인합니다. 접근 제한 자료는 수동 확인이 필요합니다.</p></div></aside>
+<a class="nav-link" href="#favorites" data-nav="favorites"><span>☆</span> 관심 학교</a>
+<a class="nav-link" href="#calendar" data-nav="calendar"><span>◷</span> 입시 캘린더</a>
+</nav><details class="secondary-nav"><summary>기타 메뉴</summary>
+<a class="nav-link" href="#updates" data-nav="updates">변경 기록</a>
+<a class="nav-link" href="#manual" data-nav="manual">수동 확인 센터</a>
+<a class="nav-link" href="#help" data-nav="help">사용 방법</a>
+<a class="nav-link" href="#admin" data-nav="admin">관리자 안내</a>
+</details><div class="sidebar-bottom"><div class="coverage-label">SESSION 2027</div><div class="coverage"><span class="coverage-dot"></span><span id="coverage-count"></span></div><p>공식 출처를 기준으로 정보를 표시합니다.</p></div></aside>
 <main class="main"><header class="topbar"><div class="breadcrumb">ADMISSIONS <span>/</span> <b id="crumb">OVERVIEW</b></div>
 <div class="top-actions"><label class="name-mode"><span>학교명 표시</span><select id="name-mode"><option value="both">한·불 병기</option><option value="ko">한국어</option><option value="fr">프랑스어</option></select></label></div></header>
 <div id="app"><div class="empty">입시 정보를 불러오는 중입니다.</div></div></main></div>
-<script src="./vendor/leaflet.js" defer></script><script src="./app.js" defer></script><script src="./features.js" defer></script><script src="./admissions.js" defer></script></body></html>
+<script src="./vendor/leaflet.js" defer></script><script src="./app.js" defer></script><script src="./features.js" defer></script><script src="./admissions.js" defer></script><script src="./experience.js" defer></script></body></html>
