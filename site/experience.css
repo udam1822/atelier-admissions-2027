@@ -110,3 +110,17 @@ dialog .record-details .evidence{overflow-wrap:anywhere}
 .structured-fields>div{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}
 .structured-fields b{font-weight:500;color:var(--green)}
 @media(max-width:700px){.structured-fields>div{grid-template-columns:1fr;gap:2px}}
+.recent-dialog{width:min(620px,calc(100% - 28px));max-height:min(78vh,760px);overflow:auto;background:var(--white);color:var(--ink);border:1px solid var(--line);padding:22px;box-shadow:0 12px 50px #29282030}
+.recent-dialog::backdrop{background:#26251f65}
+.recent-head,.recent-foot,.recent-tabs{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.recent-head h2{margin:4px 0 12px}
+.recent-tabs{justify-content:flex-start;border-bottom:1px solid var(--line)}
+.recent-tabs button{background:none;color:var(--muted);border:0;padding:10px 5px;cursor:pointer}
+.recent-tabs button[aria-pressed=true]{color:var(--ink);border-bottom:2px solid var(--green)}
+.recent-note{font-size:13px;color:var(--muted)}
+.recent-item{padding:12px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.recent-item>a:first-of-type{font-weight:600;color:var(--ink)}
+.recent-item p{font-size:14px;line-height:1.6;margin:6px 0}
+.recent-item details{font-size:12px;margin-top:6px}
+.recent-foot{margin-top:16px}
+@media(max-width:700px){.recent-dialog{padding:14px;max-height:85vh}.recent-trigger{font-size:11px;padding:5px 7px}}
