@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-18T06:48:31.925384+00:00",
+  "models": {
+    "gpt-6-luna": {
+      "state": "available",
+      "http": 200
+    },
+    "gpt-6.1-terra": {
+      "state": "available",
+      "http": 200
+    }
+  },
+  "inferencePerformed": false
+}
