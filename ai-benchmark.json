@@ -1,0 +1,7 @@
+[
+ {"id":"paris-language","schoolId":"paris","url":"https://beauxartsparis.fr/fr/admission/entree-premiere-annee","quote":"niveau B2 en français fortement recommandé","expected":"어학 조건"},
+ {"id":"paris-fee","schoolId":"paris","url":"https://beauxartsparis.fr/fr/admission/entree-premiere-annee","quote":"Les frais d’inscription au concours sont fixés à 56 €.","expected":"등록금 및 지원비"},
+ {"id":"paris-portfolio","schoolId":"paris","url":"https://beauxartsparis.fr/fr/admission/entree-premiere-annee","quote":"Un dossier artistique au format PDF de 10 Mo maximum","expected":"포트폴리오"},
+ {"id":"pyrenees-practical","schoolId":"pyrenees","url":"https://esad-pyrenees.fr/enseignement-superieur/admission","quote":"Dépôt de l’épreuve plastique","expected":"실기 시험"},
+ {"id":"pyrenees-oral","schoolId":"pyrenees","url":"https://esad-pyrenees.fr/enseignement-superieur/admission","quote":"Épreuve orale - entretien en visioconférence","expected":"면접"}
+]

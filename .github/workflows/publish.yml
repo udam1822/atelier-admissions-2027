@@ -7,7 +7,7 @@ on:
       mode:
         description: '수집 범위'
         type: choice
-        options: [all, publish-only, translate, schedule-settings, school-settings]
+        options: [all, publish-only, translate, schedule-settings, school-settings, ai-review, ai-benchmark]
         default: all
       school:
         description: "전체 또는 학교별 수집"
@@ -70,6 +70,10 @@ on:
         type: choice
         options: ["on", "off"]
         default: "on"
+      ai_backlog:
+        description: "ai-review에서 기존 자료 포함 여부"
+        type: boolean
+        default: false
       candidate:
         description: "번역할 정보 ID (선택)"
         type: string
@@ -165,13 +169,39 @@ jobs:
         run: |
           limit=$(python -c 'import json; print(max(0,min(100,int(json.load(open("settings.json"))["translationLimit"]))))')
           python scripts/translate.py --limit "$limit" --candidate "$TARGET_CANDIDATE"
+      - name: Reserve opt-in AI budget
+        if: vars.AI_ANALYSIS_ENABLED == 'true' && ((github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'ai-review' || inputs.mode == 'ai-benchmark')))
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AI_ENABLED: 'true'
+          AI_MANUAL: ${{ github.event_name == 'workflow_dispatch' && (inputs.mode == 'ai-review' || inputs.mode == 'ai-benchmark') }}
+          AI_BENCHMARK: ${{ inputs.mode == 'ai-benchmark' }}
+          AI_BACKLOG: ${{ inputs.ai_backlog }}
+          TARGET_CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          python scripts/ai_review.py --plan
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ai-ledger.json site/data/state.json monitor.json settings.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Reserve AI budget and save collected data'
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - name: Analyze reserved public excerpts
+        if: vars.AI_ANALYSIS_ENABLED == 'true' && ((github.event_name == 'schedule' && steps.due.outputs.run == 'true') || (github.event_name == 'workflow_dispatch' && (inputs.mode == 'all' || inputs.mode == 'ai-review' || inputs.mode == 'ai-benchmark')))
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          AI_ENABLED: 'true'
+        run: python scripts/ai_review.py --execute
       - name: Apply administrator reviews
         run: python scripts/review.py
       - name: Save public state
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add site/data/state.json monitor.json settings.json
+          git add site/data/state.json monitor.json settings.json ai-ledger.json
+          if [ -f site/data/ai-benchmark-results.json ]; then git add site/data/ai-benchmark-results.json; fi
           if ! git diff --cached --quiet; then
             git commit -m 'Update public admissions data'
             git pull --rebase origin main

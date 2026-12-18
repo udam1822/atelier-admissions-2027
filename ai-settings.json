@@ -1,0 +1,15 @@
+{
+  "analysisModel": "gpt-6-luna",
+  "verificationModel": "gpt-6.1-terra",
+  "analysisInputUsdPerMillion": 0.1,
+  "analysisOutputUsdPerMillion": 0.5,
+  "verificationInputUsdPerMillion": 1,
+  "verificationOutputUsdPerMillion": 5,
+  "maxPayloadBytes": 14500,
+  "reservePerRecordUsd": 0.024,
+  "monthlyCapUsd": 2.5,
+  "budgetKrw": 5000,
+  "assumedKrwPerUsd": 1500,
+  "maxRecordsPerRun": 5,
+  "startAfter": "2026-12-18T05:00:00+00:00"
+}

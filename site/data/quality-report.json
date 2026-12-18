@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-18T05:11:14+00:00",
+  "schools": 45,
+  "records": 3956,
+  "sourcesChecked": 447,
+  "sourceStates": {
+    "read": 435,
+    "unavailable": 12
+  },
+  "recordStates": {
+    "needs_review": 258,
+    "source_matched": 3698
+  },
+  "flags": {
+    "added_numbers": 44,
+    "missing_numbers": 24,
+    "source_not_matched": 159,
+    "source_unavailable": 30,
+    "repeated_translation": 34,
+    "unrelated_name": 2,
+    "year_mismatch": 4
+  },
+  "blocked": 193,
+  "postProcessing": {
+    "at": "2026-12-18T05:15:00+00:00",
+    "recordStates": {
+      "needs_review": 275,
+      "source_matched": 3681
+    },
+    "flags": {
+      "added_numbers": 19,
+      "missing_numbers": 24,
+      "source_not_matched": 159,
+      "source_unavailable": 30,
+      "program_label_only": 37,
+      "year_mismatch": 4,
+      "repeated_translation": 32
+    },
+    "blocked": 239,
+    "manualTranslationDrafts": 2
+  }
+}

@@ -16,7 +16,7 @@ function issueUrl(action='',sid='',reference=''){
   if(item.time)params.set('time',item.time);
   if(['검토 완료 및 승인','기존 정보 수정','번역 수정'].includes(action)){
    params.set('french',(item.quote||item.fr||'').slice(0,1200));
-   if(item.ko)params.set('korean',item.ko.slice(0,1200));
+   if(safeKo(item))params.set('korean',safeKo(item).slice(0,1200));
   }
  }
  return base+'/issues/new?'+params.toString();
@@ -107,7 +107,7 @@ function manualView(){
  return page('REVIEW CENTER','수동 확인 센터','GitHub에서 로그인한 저장소 관리자만 제출 내용을 반영할 수 있습니다.',
  '<section class="ext-panel"><h3>확인 및 등록</h3><div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+workflowLink()+'</div></section>'+
  '<section class="panel"><div class="panel-head"><b>접근 실패 출처 · '+failed.length+'건</b></div>'+failed.slice(0,100).map(s=>'<div class="update-full"><b>'+h(name(school(s.schoolId)))+'</b><p>'+link(s.url,s.url)+'</p><p>'+h(data.checks[s.id]?.reason||'접근 실패')+' · '+h(stamp(data.checks[s.id]?.at))+'</p>'+issueLink('확인 결과 등록','접근 불가 확인',s.schoolId||'national',s.id)+'</div>').join('')+'</section>'+
- '<section class="panel"><div class="panel-head"><b>검토 후보</b></div>'+rows.slice(-50).reverse().map(c=>'<div class="update-full"><div class="fact-heading"><b>'+h(name(school(c.schoolId)))+' · '+h(c.category)+'</b>'+badge(c.status||'review')+'</div><p>'+h(c.ko||'번역 대기')+'</p><details><summary>프랑스어 원문</summary><p>'+h(c.quote)+'</p></details><div class="ext-links">'+issueLink('검토 및 승인','검토 완료 및 승인',c.schoolId||'',c.id)+issueLink('직접 확인','직접 확인 완료',c.schoolId||'',c.id)+issueLink('변경 없음','변경 없음',c.schoolId||'',c.id)+issueLink('접근 불가','접근 불가 확인',c.schoolId||'',c.id)+(src(c.sourceId)?extLink(src(c.sourceId).url,'공식 출처'):'')+'</div></div>').join('')+'</section>');
+ '<section class="panel"><div class="panel-head"><b>검토 후보</b></div>'+rows.slice(-50).reverse().map(c=>'<div class="update-full"><div class="fact-heading"><b>'+h(name(school(c.schoolId)))+' · '+h(c.category)+'</b>'+badge(c.status||'review')+'</div><p>'+h(safeKo(c)||'번역 검토 대기')+'</p><details><summary>프랑스어 원문</summary><p>'+h(c.quote)+'</p></details><div class="ext-links">'+issueLink('검토 및 승인','검토 완료 및 승인',c.schoolId||'',c.id)+issueLink('직접 확인','직접 확인 완료',c.schoolId||'',c.id)+issueLink('변경 없음','변경 없음',c.schoolId||'',c.id)+issueLink('접근 불가','접근 불가 확인',c.schoolId||'',c.id)+(src(c.sourceId)?extLink(src(c.sourceId).url,'공식 출처'):'')+'</div></div>').join('')+'</section>');
 }
 const oldRender=render;
 render=function(){
@@ -115,7 +115,7 @@ render=function(){
  let view=route().split('/')[0];
  if(view==='manual'||view==='help'){document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===view));document.querySelector('#crumb').textContent=view.toUpperCase();app.innerHTML=view==='manual'?manualView():helpView();return}
  oldRender();
- if(view==='school'){let s=school(route().split('/')[1]);let head=app.querySelector('.detail-head');if(s&&head)head.insertAdjacentHTML('afterend',sourceLinks(s)+sourceCompare(s))}
+ if(view==='school'){let s=school(route().split('/')[1]);let head=app.querySelector('.detail-head');if(s&&head)head.insertAdjacentHTML('afterend',sourceLinks(s))}
  if(view==='schools'){let results=app.querySelector('#results');if(results){results.insertAdjacentHTML('beforebegin',mapPanel());mountMap()}}
  if(view==='updates')enhanceUpdates();
 };
@@ -126,11 +126,11 @@ updates=function(){
  let rows=data.candidates.slice().reverse();
  return page('CHANGE LOG','신규 정보와 변경 기록','변경 전후 원문을 비교하고 검토 상태를 확인합니다.',
  '<section class="panel">'+rows.slice(0,updateLimit).map(c=>'<article class="update-full"><div class="fact-heading"><b>'+h(name(school(c.schoolId)))+' · '+h(c.category)+'</b>'+badge(c.status||'review')+'</div>'+
- '<div class="verify">'+h(stamp(c.at))+' · '+h(c.change)+'</div><div class="diff-grid"><div><b>이전</b><p>'+h(c.before||'이전 원문 기록 없음')+'</p></div><div><b>이후</b><p>'+h(c.ko||'번역 대기')+'</p><details><summary>프랑스어 원문</summary><p>'+h(c.quote)+'</p></details></div></div>'+
+ '<div class="verify">'+h(stamp(c.at))+' · '+h(c.change)+'</div><div class="diff-grid"><div><b>이전</b><p>'+h(c.before||'이전 원문 기록 없음')+'</p></div><div><b>이후</b><p>'+h(safeKo(c)||'번역 검토 대기')+'</p><details><summary>프랑스어 원문</summary><p>'+h(c.quote)+'</p></details></div></div>'+
  (src(c.sourceId)?'<p>'+link(src(c.sourceId).url,src(c.sourceId).url)+'</p>':'')+
  '<div class="ext-links">'+issueLink('검토하기','검토 완료 및 승인',c.schoolId||'',c.id)+'</div></article>').join('')+
  (rows.length>updateLimit?'<button class="outline-button" id="more-updates">더 보기</button>':'')+'</section>'+
- '<section class="ext-panel"><h3>승인된 변경 이력</h3>'+data.facts.flatMap(f=>(f.history||[]).map(v=>'<div class="update-full"><b>'+h(name(school(f.schoolId)))+' · '+h(f.category)+'</b><div class="verify">'+h(stamp(v.at))+'</div><div class="diff-grid"><div>이전<p>'+h(v.before?.ko||'최초 등록')+'</p></div><div>이후<p>'+h(v.after?.ko)+'</p></div></div></div>')).join('')+'</section>');
+ '<section class="ext-panel"><h3>승인된 변경 이력</h3>'+data.facts.flatMap(f=>(f.history||[]).map(v=>'<div class="update-full"><b>'+h(name(school(f.schoolId)))+' · '+h(f.category)+'</b><div class="verify">'+h(stamp(v.at))+'</div><div class="diff-grid"><div>이전<p>'+h(safeHistory(v.before?.ko)||'최초 등록')+'</p></div><div>이후<p>'+h(safeHistory(v.after?.ko))+'</p></div></div></div>')).join('')+'</section>');
 };
 document.addEventListener('change',e=>{if(e.target.dataset.calFilter){calFilters[e.target.dataset.calFilter]=e.target.value;render()}});
 document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;
@@ -169,7 +169,7 @@ function sourceCompare(s){
  const all=data.candidates.filter(c=>c.schoolId===s.id&&c.change!=='removed');
  const national=all.filter(c=>c.method==='official_api').slice(-4).reverse();
  const local=all.filter(c=>c.method!=='official_api').slice(-4).reverse();
- const col=(title,rows)=>'<div class="diff-grid-col"><b>'+h(title)+'</b>'+(rows.map(c=>'<p>'+h(c.ko||c.quote)+' '+(src(c.sourceId)?extLink(src(c.sourceId).url,'출처'):'')+'</p>').join('')||'<p>비교할 자료 없음</p>')+'</div>';
+ const col=(title,rows)=>'<div class="diff-grid-col"><b>'+h(title)+'</b>'+(rows.map(c=>'<p>'+h(safeKo(c)||c.quote)+' '+(src(c.sourceId)?extLink(src(c.sourceId).url,'출처'):'')+'</p>').join('')||'<p>비교할 자료 없음</p>')+'</div>';
  return '<section class="ext-panel"><h3>Parcoursup · 학교 출처 비교</h3><p class="map-note">최근 수집된 자료입니다. 서로 같은 항목인지와 학년도를 직접 확인하세요.</p><div class="diff-grid">'+col('Parcoursup',national)+col('학교 및 기타 공식 출처',local)+'</div></section>';
 }
 admin=function(){
@@ -177,6 +177,7 @@ admin=function(){
  '<section class="ext-panel"><h3>수집 실행</h3><p>전체 또는 특정 학교를 선택하고 Run workflow를 누르세요. 자동 수집은 매일 실행됩니다.</p><div class="ext-links">'+workflowLink()+extLink(repoUrl()+'/actions','전체 실행 기록')+'</div></section>'+
  '<section class="ext-panel"><h3>정보 등록 및 검토</h3><p>공개 공식 출처와 원문을 입력하고 GitHub 양식을 제출하세요. 승인 전에는 기존 확정 정보를 변경하지 않습니다.</p><div class="ext-links">'+issueLink('신규 정보 등록','신규 정보 등록')+issueLink('PDF 또는 원문 등록','PDF 또는 원문 등록')+issueLink('미공개 확인 등록','미공개 확인')+issueLink('공식 출처 추가','공식 출처 추가')+'<a class="ext-link" href="#manual">수동 확인 센터</a></div></section>'+
  '<section class="ext-panel"><h3>자동 실행과 설정</h3><p>수집 실행 화면의 Run workflow에서 schedule-settings를 선택해 1일, 2일, 7일 간격을 설정하세요. school-settings로 학교별 자동 수집을 켜거나 끌 수 있습니다.</p><div class="ext-links">'+workflowLink()+'<a class="ext-link" href="#help">사용 방법</a></div></section>'+
+ '<section class="ext-panel"><h3>AI 분석과 품질 검토</h3><p>AI 분석은 기본적으로 꺼져 있습니다. 유료 실행 전 설정 안내와 예상 비용을 확인하세요.</p><div class="ext-links">'+extLink(repoUrl()+'/blob/main/AI-SETUP-KO.md','AI 설정 안내')+extLink(repoUrl()+'/blob/main/QUALITY-REPORT.md','데이터 품질 보고서')+workflowLink()+'</div></section>'+
  '<section class="ext-panel"><h3>접근 실패 출처</h3><p>'+data.sources.filter(s=>data.checks[s.id]&&data.checks[s.id].state!=='ok').length+'건의 상태를 수동 확인 센터에서 확인하세요.</p><a class="ext-link" href="#manual">수동 확인 센터</a></section>');
 };
 fetch('./data/locations.json').then(r=>r.json()).then(x=>{

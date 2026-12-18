@@ -2,6 +2,7 @@
 import argparse,json,sys
 from pathlib import Path
 from local_translation import Engine,available
+import quality
 p=argparse.ArgumentParser();p.add_argument('--limit',type=int,default=25);p.add_argument('--candidate',default='');a=p.parse_args()
 if not available():sys.exit('Local model is not installed')
 path=Path(__file__).resolve().parents[1]/'site/data/state.json'
@@ -19,6 +20,7 @@ for c in reversed(state['candidates']):
             c.update(ko=ko,translationMethod='local_m2m100',translationStatus='draft')
             if sorted(__import__('re').findall(r'\d+',ko))!=sorted(__import__('re').findall(r'\d+',c['quote'])):
                 c['translationWarning']='숫자와 날짜 원문 대조 필요'
+            c['quality']=quality.inspect(c,source_result=(c.get('quality') or {}).get('sourceCheck'))
             count+=1
     except Exception as e:
         print('Translation stopped:',type(e).__name__,flush=True);break

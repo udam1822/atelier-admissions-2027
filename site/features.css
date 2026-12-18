@@ -44,3 +44,23 @@
   overflow-wrap:anywhere;font-size:12px;line-height:1.5;pointer-events:none;box-shadow:0 3px 12px #0003
  }
 }
+
+/* School index and admissions evidence use the site’s paper and ink palette. */
+.school-list{gap:0;border-top:1px solid var(--line)}
+.school-card{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(100px,.65fr) 20px;gap:18px;align-items:center;background:transparent;border:0;border-bottom:1px solid var(--line);padding:19px 16px;text-decoration:none;color:var(--ink);transition:background .16s ease}
+.school-card:hover,.school-card:focus-visible{background:#ecece3}
+.school-name{font-size:17px;font-weight:600;letter-spacing:-.035em;color:var(--ink)}
+.school-french{font-size:11px;color:#64695f;line-height:1.5;margin-top:5px}
+.school-card-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px;color:var(--muted);font-size:12px}
+.school-progress{font-size:11px;color:var(--green)}
+.school-arrow{color:#667368;font-size:15px}
+.admission-intro{font-size:12px;color:var(--muted);padding:14px 18px;line-height:1.6}
+.admission-group{border-bottom:1px solid var(--line);padding:18px;min-width:0}
+.admission-group h3{font-size:16px;font-weight:600;margin:0 0 10px;color:var(--ink)}
+.admission-entry+.admission-entry{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.admission-entry .fact-core{margin:4px 0 10px;overflow-wrap:anywhere}
+.admission-entry details,.admission-archive{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.admission-entry summary,.admission-archive summary{color:var(--green);cursor:pointer}
+.admission-record{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.admission-archive{padding:15px 18px;border-bottom:1px solid var(--line)}
+@media(max-width:620px){.school-card{grid-template-columns:minmax(0,1fr) 20px;gap:7px;padding:14px 10px}.school-card-meta{grid-column:1;flex-direction:row;flex-wrap:wrap;gap:10px}.school-arrow{grid-column:2;grid-row:1}.school-name{font-size:15px}.admission-group{padding:13px}}

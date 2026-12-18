@@ -1,7 +1,7 @@
 """One bounded, polite public-source monitoring pass. State is persisted in Git."""
 import argparse, concurrent.futures, hashlib, json, os, re, threading, time, urllib.parse
 from pathlib import Path
-import fetch
+import fetch,quality
 
 ROOT=Path(__file__).resolve().parents[1]
 STATE=ROOT/'site/data/state.json'
@@ -13,6 +13,8 @@ BROWSER_COUNT=[0]
 def now():
     return __import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat(timespec='seconds')
 def digest(s):return hashlib.sha256(s.encode()).hexdigest()
+def quote_key(s):
+    return re.sub(r'\s+',' ',__import__('unicodedata').normalize('NFKC',str(s))).strip().casefold()
 def norm(s):return re.sub(r'[^a-z0-9]','',__import__('unicodedata').normalize('NFKD',s).encode('ascii','ignore').decode().lower())
 def redact(s):
     return re.sub(r'[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}|\b(?:\+33|0)[1-9](?:[ .-]?\d{2}){4}\b','[redacted]',s)
@@ -93,11 +95,28 @@ def main():
     cfg=json.loads((ROOT/'settings.json').read_text()) if (ROOT/'settings.json').exists() else {}
     sources=state['sources']; byid={s['id']:s for s in sources}; byurl={s['url']:s for s in sources}
     known={(c.get('sourceId'),digest(c.get('quote',''))):c for c in state['candidates']}
+    for c in state['candidates']:
+        for e in c.get('evidence',[]):
+            known[(e.get('sourceId'),digest(c.get('quote','')))]=c
+    equivalent={}
+    for c in state['candidates']:
+        if c.get('method','crawler')=='crawler' and c.get('change')!='removed':
+            k=(c.get('schoolId'),c.get('category'),c.get('session'),quote_key(c.get('quote','')))
+            equivalent.setdefault(k,c)
     stamp=now(); start=time.monotonic()
     stats={'at':stamp,'checked':0,'ok':0,'failed':0,'new':0,'changed':0,'removed':0,'apiError':None}
     def candidate(src,quote,change,page=None,session=None,method='crawler',direct=None,before=None):
         key=(src['id'],digest(quote))
         if key in known and change!='removed':return
+        category='교육과정' if method=='official_api' else fetch.classify(quote)
+        ek=(src.get('schoolId'),category,session,quote_key(quote))
+        prior=equivalent.get(ek) if method=='crawler' and change!='removed' and src.get('schoolId') else None
+        if prior:
+            if src['id']!=prior.get('sourceId') and not any(e.get('sourceId')==src['id'] and e.get('page')==page for e in prior.get('evidence',[])):
+                prior.setdefault('evidence',[]).append({'sourceId':src['id'],'page':page,'checkedAt':stamp})
+                state['history'].append({'at':stamp,'sourceId':src['id'],'change':'linked_source','candidateId':prior['id']})
+            known[key]=prior
+            return
         cid=digest(src['id']+'|'+change+'|'+quote+'|'+stamp)[:24]
         c={'id':cid,'schoolId':src.get('schoolId'),'sourceId':src['id'],'quote':quote,'ko':'',
            'category':'교육과정' if method=='official_api' else fetch.classify(quote),'session':session,
@@ -105,7 +124,9 @@ def main():
         if method=='crawler' and change!='removed':c.update(dated_event(quote))
         if direct:c['directPage']=direct
         if before:c['before']=before
+        c['quality']=quality.inspect(c,src,{'state':'matched','at':stamp,'sourceId':src['id']})
         state['candidates'].append(c);known[key]=c;stats[change]+=1
+        if method=='crawler' and change!='removed':equivalent[ek]=c
         state['history'].append({'at':stamp,'sourceId':src['id'],'change':change,'candidateId':cid})
     def add_source(sid,url,title,kind):
         if url in byurl:return byurl[url]
